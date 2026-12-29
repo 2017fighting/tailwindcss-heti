@@ -2,630 +2,785 @@
 <html lang="zh-Hans" data-darkmode="auto">
 <head>
   <meta charset="UTF-8">
-  <title>赫蹏 - 一个简约又简单的网页中文排版增强</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tailwindcss-heti — 赫蹏中文排版 Tailwind CSS v4 插件</title>
+  <meta name="description" content="为 Tailwind CSS v4 提供赫蹏（Heti）中文排版样式的插件：原生 @plugin 接入、元素修饰器、not-heti 豁免容器、@variant dark 暗色支持与中西文混排增强脚本。">
   <link rel="stylesheet" href="./heti.css">
-  <link rel="icon" href="./favicon.svg">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 </head>
-<body>
-  <main class="container">
-    <article class="article heti heti-classic">
-      <h1 class="article__title">赫蹏</h1>
-      <blockquote>古代称用以书写的小幅绢帛。后亦以借指纸。《汉书·外戚传下·孝成赵皇后》：「武（籍武）发篋中，有裹药二枚，赫蹏书。」<u>颜师古</u>注：「<u>邓展</u>曰：『赫音兄弟鬩墙之鬩。』<u>应劭</u>曰：『赫蹏，薄小纸也。』」<u>宋</u><u>赵彦卫</u> 《云麓漫钞》卷七：「《赵后传》所谓『赫蹏』者，注云『薄小纸』，然其寔亦縑帛。」</blockquote>
+<body class="min-h-screen antialiased selection:bg-[var(--accent-soft)]">
 
-      <nav class="article__nav heti-skip">
-        <details open>
-          <summary>目录</summary>
-          <ol>
-            <li><a href="#intro">介绍</a></li>
-            <li><a href="#usage">使用方法</a></li>
-            <li>
-              <a href="#examples">效果演示</a>
-              <ul>
-                <li><a href="#example-ancient">古文</a></li>
-                <li><a href="#example-verse">诗词</a></li>
-                <li><a href="#example-annotation">行间注</a></li>
-                <li><a href="#example-columns">多栏排版</a></li>
-                <li><a href="#example-vertical">竖排排版</a></li>
-              </ul>
-            </li>
-            <li><a href="#guidelines">设计原则</a></li>
-            <li>
-              <a href="#appendix">附录</a>
-              <ol class="heti-list-latin">
-                <li><a href="#compatibility">兼容性</a></li>
-                <li><a href="#tags">标签示例表</a></li>
-                <li><a href="#javascript">增强脚本</a></li>
-                <li><a href="#license">开源协议</a></li>
-              </ol>
-            </li>
-          </ol>
-        </details>
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-30 border-b border-[var(--rule)] bg-[var(--bg)]/88 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+      <a href="#" class="flex items-center gap-3 text-[var(--ink)] no-underline">
+        <span class="seal-mark inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[var(--accent)] bg-[var(--accent)] text-sm font-semibold text-[#fcfaf5]" aria-hidden="true">蹏</span>
+        <span class="flex items-baseline gap-2">
+          <span class="font-semibold tracking-tight text-[var(--ink)]">tailwindcss-heti</span>
+          <span class="hidden font-mono text-xs text-[var(--ink-faint)] sm:inline">v0.1.0</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm text-[var(--ink-muted)] md:flex" aria-label="主导航">
+        <a href="#playground" class="transition-colors hover:text-[var(--ink)]">演练场</a>
+        <a href="#specimens" class="transition-colors hover:text-[var(--ink)]">排版标本</a>
+        <a href="#usage" class="transition-colors hover:text-[var(--ink)]">插件用法</a>
+        <a href="#reference" class="transition-colors hover:text-[var(--ink)]">速查表</a>
       </nav>
 
-      <h2 id="intro">介绍<a class="anchor" href="#intro">#</a></h2>
-      <p><ruby class="heti-ruby-inline">赫<rp>(</rp><rt lang="zh-Latn">hè</rt><rp>)</rp></ruby><ruby class="heti-ruby-inline">蹏<rp>(</rp><rt lang="zh-Latn">tí</rt><rp>)</rp></ruby>是专为中文网页内容设计的排版样式增强。它基于通行的中文排版规范，可为网站的读者带来更好的内容阅读体验。它的主要特性有：</p>
-      <ul>
-        <li>贴合网格的排版；</li>
-        <li>全标签样式美化；</li>
-        <li>预置古文、诗词样式；</li>
-        <li>预置多种排版样式（行间注、多栏、竖排等）；</li>
-        <li>多种预设字体族（仅限桌面端）；</li>
-        <li>简/繁体中文支持；</li>
-        <li>自适应黑暗模式；</li>
-        <li>中西文混排美化，不再手敲空格（基于JavaScript脚本）；</li>
-        <li>标点挤压（基于JavaScript脚本）；</li>
-        <li>兼容<i>normalize.css</i>、<i>CSS Reset<sup><a id="ref-01" href="#fn-01">[1]</a></sup></i>等常见样式重置；</li>
-        <li>移动端支持；</li>
-        <li>……</li>
-      </ul>
-      <p>总之，用上就会变好看。</p>
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center rounded-md border border-[var(--rule)] bg-[var(--surface)] p-0.5" role="group" aria-label="色彩主题">
+          <button type="button" data-theme-btn="auto" aria-pressed="true" title="跟随系统" class="theme-btn inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v18"/>
+              <path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none" opacity="0.35"/>
+            </svg>
+            <span class="sr-only">跟随系统</span>
+          </button>
+          <button type="button" data-theme-btn="light" aria-pressed="false" title="浅色模式" class="theme-btn inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span class="sr-only">浅色模式</span>
+          </button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false" title="深色模式" class="theme-btn inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="sr-only">深色模式</span>
+          </button>
+        </div>
 
-      <hr>
+        <a href="https://github.com/2017fighting/tailwindcss-heti" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--rule)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)]">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
 
-      <h2 id="usage">使用方法<a class="anchor" href="#usage">#</a></h2>
-      <p>赫蹏上游：<a href="https://github.com/sivan/heti">https://github.com/sivan/heti</a>；Tailwind 插件：<a href="https://github.com/2017fighting/tailwindcss-heti">https://github.com/2017fighting/tailwindcss-heti</a>。本示例页面即使用该插件与 Tailwind CSS v4 重写，使用方法如下：</p>
-      <ol>
-        <li>
-          安装插件：
-          <pre><code>npm install -D tailwindcss-heti</code></pre>
-        </li>
-        <li>
-          在 Tailwind CSS 入口文件中引入插件：
-          <pre><code>@import &quot;tailwindcss&quot;;
-@plugin &quot;tailwindcss-heti&quot;;</code></pre>
-        </li>
-        <li>
-          在要作用的容器元素上增加<code>class="heti"</code>的类名即可：
+  <main>
+    <!-- 刊头 Hero -->
+    <section class="border-b border-[var(--rule)]">
+      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
+        <div class="space-y-6">
+          <h1 class="seal-mark text-5xl font-bold tracking-tight text-[var(--ink)] sm:text-6xl">
+            赫蹏<span class="ml-3 align-middle font-sans text-lg font-normal text-[var(--ink-faint)] sm:text-xl">for Tailwind CSS v4</span>
+          </h1>
+          <p class="max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+            将<a href="https://github.com/sivan/heti" target="_blank" rel="noopener noreferrer" class="underline decoration-[var(--rule-strong)] underline-offset-4 transition-colors hover:text-[var(--ink)]">赫蹏（Heti）</a>中文排版规范移植为 Tailwind CSS v4 原生 <code class="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--ink)]">@plugin</code>。支持修饰器、辅助类、元素修饰器、<code class="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--ink)]">not-heti</code> 豁免容器、<code class="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--ink)]">@variant dark</code> 与中西文混排增强脚本。
+          </p>
 
-          <pre><code>&lt;article class=&quot;entry <ins>heti</ins>&quot;&gt;
-  &lt;h1&gt;我的世界观&lt;/h1&gt;
-  &lt;p&gt;有钱人的生活就是这么朴实无华，且枯燥。&lt;/p&gt;
-  ……
-&lt;/article&gt;</code></pre>
-        </li>
-      </ol>
-      <small>注：赫蹏是正文区域的样式增强，不是<i>normalize.css</i>或<i>CSS Reset</i>的替代。因此<b>不建议</b>将它作用在根标签（如<code>&lt;body&gt;</code>或<code>&lt;div class=&quot;container&quot;&gt;</code>）上。</small>
+          <!-- 一键安装与引入 -->
+          <div class="max-w-xl overflow-hidden rounded-lg border border-[var(--rule)] bg-[var(--code-bg)] text-[var(--code-ink)]">
+            <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-xs">
+              <span class="font-mono text-white/60">安装与接入</span>
+              <button type="button" data-copy="npm install -D tailwindcss-heti" class="copy-btn inline-flex items-center gap-1.5 rounded px-2 py-0.5 font-mono text-white/75 transition-colors hover:bg-white/10 hover:text-white">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>复制安装命令</span>
+              </button>
+            </div>
+            <pre class="overflow-x-auto px-4 py-3.5 font-mono text-xs leading-6 sm:text-[13px]"><code><span class="text-white/65">$</span> npm install -D tailwindcss-heti
 
-      <hr>
+<span class="text-white/65">/* app.css */</span>
+@import "tailwindcss";
+@plugin "tailwindcss-heti";</code></pre>
+          </div>
 
-      <h2 id="examples">效果示例<a class="anchor" href="#examples">#</a></h2>
-      <p>本页面<em>全页</em>应用了赫蹏样式，所见即所得。下面是内置的多种排版效果演示。</p>
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-sm">
+            <a href="#playground" class="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2.5 font-medium text-[#fcfaf5] transition-opacity hover:opacity-90">
+              <span>进入实时演练场</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#specimens" class="inline-flex items-center rounded-md border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2.5 font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)]">
+              浏览排版标本
+            </a>
+          </div>
+        </div>
 
-      <h3 id="example-ancient">古文<a class="anchor" href="#example-ancient">#</a></h3>
-      <details>
-        <summary>如何使用？</summary>
-        <p>为容器元素<code>&lt;div class=&quot;heti&quot;&gt;</code>添加名为<code>heti-ancient</code>的class即可实现古文版式：</p>
-        <pre><code>&lt;div class=&quot;heti heti-ancient&quot;&gt;...&lt;/div&gt;</code></pre>
-      </details>
-      <details open>
-        <summary>示例</summary>
-        <section class="demo">
-          <div class="heti heti-ancient">
+        <!-- 右侧：活字样张卡片（直接用 heti heti-classic 渲染） -->
+        <aside class="rounded-lg border border-[var(--rule)] bg-[var(--surface)] p-6 shadow-sm sm:p-8" aria-label="赫蹏释义样张">
+          <div class="mb-4 flex items-center justify-between border-b border-[var(--rule)] pb-3 text-xs text-[var(--ink-faint)]">
+            <span class="font-mono">.heti.heti-classic</span>
+            <span>汉书 · 释义样张</span>
+          </div>
+          <div class="heti heti-classic js-heti-auto">
+            <p class="mt-0!">
+              <ruby class="heti-ruby-inline">赫<rp>(</rp><rt lang="zh-Latn">hè</rt><rp>)</rp></ruby><ruby class="heti-ruby-inline">蹏<rp>(</rp><rt lang="zh-Latn">tí</rt><rp>)</rp></ruby>，古代称用以书写的小幅绢帛，后亦以借指纸。
+            </p>
+            <blockquote class="mb-0!">
+              《汉书·外戚传下·孝成赵皇后》：「武（籍武）发篋中，有裹药二枚，赫蹏书。」<u>颜师古</u>注：「<u>邓展</u>曰：『赫音兄弟鬩墙之鬩。』<u>应劭</u>曰：『赫蹏，薄小纸也。』」<u>宋</u><u>赵彦卫</u>《云麓漫钞》卷七：「《赵后传》所谓『赫蹏』者，注云『薄小纸』，然其寔亦縑帛。」
+            </blockquote>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. 实时排版演练场 -->
+    <section id="playground" class="scroll-mt-16 border-b border-[var(--rule)] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">实时排版演练场</h2>
+            <p class="mt-1.5 text-sm text-[var(--ink-muted)]">切换字体修饰器、基线网格、元素修饰器与增强脚本，即时观察 Tailwind 类名与排版变化。</p>
+          </div>
+        </div>
+
+        <div class="border-y border-[var(--rule)]">
+          <!-- 控制栏 -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-[var(--rule)] bg-[var(--surface-subtle)]/70 px-4 py-3.5 sm:px-6">
+            <!-- 字体修饰器 -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-[var(--ink-faint)]">字体</span>
+              <div class="inline-flex rounded-md border border-[var(--rule)] bg-[var(--surface)] p-0.5 text-xs" role="group" aria-label="字体修饰器">
+                <button type="button" data-font="heti-classic" aria-pressed="true" class="pg-font-btn rounded px-2.5 py-1 font-medium transition-colors">传统</button>
+                <button type="button" data-font="heti-sans" aria-pressed="false" class="pg-font-btn rounded px-2.5 py-1 font-medium transition-colors">黑体</button>
+                <button type="button" data-font="heti-serif" aria-pressed="false" class="pg-font-btn rounded px-2.5 py-1 font-medium transition-colors">宋体</button>
+                <button type="button" data-font="heti-kai" aria-pressed="false" class="pg-font-btn rounded px-2.5 py-1 font-medium transition-colors">楷体</button>
+              </div>
+            </div>
+
+            <!-- 基线网格 -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-[var(--ink-faint)]">网格</span>
+              <div class="inline-flex rounded-md border border-[var(--rule)] bg-[var(--surface)] p-0.5 text-xs" role="group" aria-label="基线网格">
+                <button type="button" data-grid="" aria-pressed="true" class="pg-grid-btn rounded px-2.5 py-1 font-medium transition-colors">关</button>
+                <button type="button" data-grid="specimen-grid-24" aria-pressed="false" class="pg-grid-btn rounded px-2.5 py-1 font-medium transition-colors">24px</button>
+                <button type="button" data-grid="specimen-grid-12" aria-pressed="false" class="pg-grid-btn rounded px-2.5 py-1 font-medium transition-colors">12px</button>
+              </div>
+            </div>
+
+            <!-- 增强脚本开关 -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-[var(--ink-faint)]">增强脚本</span>
+              <button type="button" id="pg-addon-toggle" aria-pressed="true" class="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-medium text-[var(--accent-ink)] transition-colors">
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+                <span>autoSpacing: 开</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 元素修饰器多选条 -->
+          <div class="flex flex-wrap items-center gap-2 border-b border-[var(--rule)] px-4 py-2.5 text-xs sm:px-6">
+            <span class="mr-1 font-medium text-[var(--ink-faint)]">元素修饰器</span>
+            <button type="button" data-variant="heti-headings:tracking-tight" aria-pressed="false" class="pg-variant-btn rounded border border-[var(--rule)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[var(--ink-muted)] transition-colors hover:border-[var(--rule-strong)]">heti-headings:tracking-tight</button>
+            <button type="button" data-variant="heti-h1:underline" aria-pressed="false" class="pg-variant-btn rounded border border-[var(--rule)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[var(--ink-muted)] transition-colors hover:border-[var(--rule-strong)]">heti-h1:underline</button>
+            <button type="button" data-variant="heti-a:text-blue-600" aria-pressed="false" class="pg-variant-btn rounded border border-[var(--rule)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[var(--ink-muted)] transition-colors hover:border-[var(--rule-strong)]">heti-a:text-blue-600</button>
+            <button type="button" data-variant="heti-blockquote:italic" aria-pressed="false" class="pg-variant-btn rounded border border-[var(--rule)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[var(--ink-muted)] transition-colors hover:border-[var(--rule-strong)]">heti-blockquote:italic</button>
+          </div>
+
+          <!-- 当前类名输出 -->
+          <div class="flex items-center justify-between gap-3 border-b border-[var(--rule)] bg-[var(--bg)]/60 px-4 py-2 font-mono text-xs sm:px-6">
+            <div class="truncate text-[var(--ink-muted)]">
+              <span class="text-[var(--ink-faint)]">&lt;article class=&quot;</span><span id="pg-class-output" class="text-[var(--ink)]">heti heti-classic</span><span class="text-[var(--ink-faint)]">&quot;&gt;</span>
+            </div>
+            <button type="button" id="pg-copy-classes" class="shrink-0 rounded px-2 py-0.5 text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]">复制类名</button>
+          </div>
+
+          <!-- 演练画布 -->
+          <div id="pg-canvas" class="px-6 py-8 sm:px-12 sm:py-10">
+            <article id="pg-article" class="heti heti-classic mx-auto max-w-[42em]">
+              <h1>中西文混排与元素修饰器</h1>
+              <p>本段文字直接渲染在<code>.heti</code>容器内。开启上方的<strong>增强脚本</strong>后，Tailwind CSS v4与中文之间的盘古间距、以及连续全角标点（如《中文排版需求》：「标点挤压」。）会自动调整，无需手动敲入空格。</p>
+              <blockquote>
+                好的排版应当让读者专注于内容本身，而不是被松散的行距、生硬的字体回退或参差的中西文间距打断阅读节奏。
+              </blockquote>
+              <p>你可以点击上方的<strong>元素修饰器</strong>按钮，在不写自定义 CSS 的前提下，直接用 Tailwind 工具类微调容器内的 <code>h1</code>、<code>a</code>（例如访问<a href="https://www.w3.org/TR/clreq/" target="_blank" rel="noopener noreferrer">W3C《中文排版需求》</a>）或引用块。</p>
+
+              <!-- not-heti 豁免容器实测 -->
+              <div class="not-heti my-6 rounded-md border border-[var(--rule-strong)] bg-[var(--surface-subtle)] p-4 font-sans tracking-normal">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-mono text-xs font-semibold text-[var(--accent)]">.not-heti 豁免容器</h3>
+                    <p class="mt-1 text-sm text-[var(--ink-muted)]">此处嵌套在 <code>.heti</code> 内部，切换字体、元素修饰器或增强脚本都不会影响这里的 <a href="#usage" class="underline">链接</a> 与排版。</p>
+                  </div>
+                  <span class="inline-flex items-center rounded border border-[var(--rule-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]">Tailwind UI 安全区</span>
+                </div>
+              </div>
+
+              <ul>
+                <li>基于网格的垂直节奏：点击上方 <strong>24px / 12px</strong> 网格按钮即可检验基线对齐；</li>
+                <li>与暗色模式联动：切换页面右上角主题按钮，观察 <code>@variant dark</code> 生效效果。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 排版标本 -->
+    <section id="specimens" class="scroll-mt-16 border-b border-[var(--rule)] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-8">
+          <h2 class="text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">排版标本</h2>
+          <p class="mt-1.5 text-sm text-[var(--ink-muted)]">完整保留赫蹏内置的古文、诗词、行间注、多栏、竖排与全标签排版能力，均为单横线修饰器命名。</p>
+        </div>
+
+        <!-- 标本 Tab 导航 -->
+        <div class="mb-6 flex gap-1 overflow-x-auto border-b border-[var(--rule)] pb-px" role="tablist" aria-label="排版标本类别">
+          <button type="button" role="tab" aria-selected="true" data-tab="ancient" class="specimen-tab shrink-0 border-b-2 border-[var(--accent)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors">古文</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="poetry" class="specimen-tab shrink-0 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">诗词</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="annotation" class="specimen-tab shrink-0 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">行间注</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="columns" class="specimen-tab shrink-0 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">多栏</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="vertical" class="specimen-tab shrink-0 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">竖排</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="tags" class="specimen-tab shrink-0 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]">全标签与辅助类</button>
+        </div>
+
+        <!-- 标本面板 1: 古文 -->
+        <div data-panel="ancient" class="specimen-panel py-4 sm:py-6">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3 text-xs">
+            <span class="font-mono text-[var(--ink-muted)]">class="heti heti-ancient"</span>
+            <span class="text-[var(--ink-faint)]">段首缩进 · 传统宋体</span>
+          </div>
+          <article class="heti heti-ancient js-heti-auto mx-auto">
             <h1>出师表</h1>
-            <p class="heti-meta heti-small">作者：<abbr title="字孔明">諸葛亮</abbr>（181年～234年10月8日）</p>
+            <p class="heti-meta heti-small">作者：<abbr title="字孔明">诸葛亮</abbr>（181年～234年10月8日）</p>
             <p>先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。</p>
-            <p>宫中府中，俱为一体；陟罚臧否，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下平明之理；不宜偏私，使内外异法也。</p>
-            <p>侍中、侍郎郭攸之、费祎、董允等，此皆良实，志虑忠纯，是以先帝简拔以遗陛下：愚以为宫中之事，事无大小，悉以咨之，然后施行，必能裨补阙漏，有所广益。</p>
-            <p>将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰能，是以众议举宠为督。愚以为营中之事，悉以咨之，必能使行阵和睦，优劣得所。</p>
-            <p>亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。先帝在时，每与臣论此事，未尝不叹息痛恨于桓、灵也。侍中、尚书、长史、参军，此悉贞良死节之臣，愿陛下亲之信之，则汉室之隆，可计日而待也。</p>
+            <p>宫中府中，俱为一体；陟罚臧否，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下平明之理，不宜偏私，使内外异法也。</p>
             <p>臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中，咨臣以当世之事，由是感激，遂许先帝以驱驰。后值倾覆，受任于败军之际，奉命于危难之间，尔来二十有一年矣。</p>
-            <p>先帝知臣谨慎，故临崩寄臣以大事也。受命以来，夙夜忧叹，恐托付不效，以伤先帝之明；故五月渡泸，深入不毛。今南方已定，兵甲已足，当奖率三军，北定中原，庶竭驽钝，攘除奸凶，兴复汉室，还于旧都。此臣所以报先帝而忠陛下之职分也。至于斟酌损益，进尽忠言，则攸之、祎、允之任也。</p>
-            <p>愿陛下托臣以讨贼兴复之效，不效，则治臣之罪，以告先帝之灵。若无兴德之言，则责攸之、祎、允等之慢，以彰其咎；陛下亦宜自谋，以咨诹善道，察纳雅言，深追先帝遗诏。臣不胜受恩感激。</p>
-            <p>今当远离，临表涕零，不知所言。</p>
-          </div>
-        </section>
-      </details>
+          </article>
+          <details class="mt-8 border-t border-[var(--rule)] pt-4 text-xs">
+            <summary class="cursor-pointer font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]">查看 HTML 代码</summary>
+            <pre class="mt-3 overflow-x-auto rounded-md bg-[var(--code-bg)] p-4 font-mono text-[var(--code-ink)]"><code>&lt;article class="heti heti-ancient"&gt;
+  &lt;h1&gt;出师表&lt;/h1&gt;
+  &lt;p class="heti-meta heti-small"&gt;作者：&lt;abbr title="字孔明"&gt;诸葛亮&lt;/abbr&gt;&lt;/p&gt;
+  &lt;p&gt;先帝创业未半而中道崩殂……&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+          </details>
+        </div>
 
-      <h3 id="example-verse">诗词<a class="anchor" href="#example-verse">#</a></h3>
-      <details>
-        <summary>如何使用？</summary>
-        <ul>
-          <li>
-            诗词：为容器元素<code>&lt;div class=&quot;heti&quot;&gt;</code>添加名为<code>heti-poetry</code>的class实现诗词版式：
-            <pre><code>&lt;div class=&quot;heti heti-poetry&quot;&gt;
-  &lt;h2&gt;九月九日忆山东兄弟&lt;span class=&quot;heti-meta heti-small&quot;&gt;[唐]&lt;abbr title=&quot;号摩诘居士&quot;&gt;王维&lt;/abbr&gt;&lt;/span&gt;&lt;/h2&gt;
-  &lt;p class=&quot;heti-x-large&quot;&gt;
-    独在异乡为异客&lt;span class=&quot;heti-hang&quot;&gt;，&lt;/span&gt;&lt;br&gt;
-    每逢佳节倍思亲&lt;span class=&quot;heti-hang&quot;&gt;。&lt;/span&gt;&lt;br&gt;
-    遥知兄弟登高处&lt;span class=&quot;heti-hang&quot;&gt;，&lt;/span&gt;&lt;br&gt;
-    遍插茱萸少一人&lt;span class=&quot;heti-hang&quot;&gt;。&lt;/span&gt;
+        <!-- 标本面板 2: 诗词 -->
+        <div data-panel="poetry" class="specimen-panel hidden py-4 sm:py-6">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3 text-xs">
+            <span class="font-mono text-[var(--ink-muted)]">class="heti heti-poetry"</span>
+            <span class="text-[var(--ink-faint)]">居中韵律 · 标点悬挂（heti-hang）</span>
+          </div>
+          <article class="heti heti-poetry js-heti-auto mx-auto w-full">
+            <h2>一剪梅·红藕香残玉簟秋<span class="heti-meta heti-small whitespace-nowrap">[宋]<abbr title="号易安居士">李清照</abbr></span></h2>
+            <p class="heti-x-large">红藕香残玉簟秋<span class="heti-hang">。</span><br>轻解罗裳<span class="heti-hang">，</span><br>独上兰舟<span class="heti-hang">。</span><br>云中谁寄锦书来<span class="heti-hang">？</span><br>雁字回时<span class="heti-hang">，</span><br>月满西楼<span class="heti-hang">。</span></p>
+            <p class="heti-x-large">花自飘零水自流<span class="heti-hang">。</span><br>一种相思<span class="heti-hang">，</span><br>两处闲愁<span class="heti-hang">。</span><br>此情无计可消除<span class="heti-hang">，</span><br>才下眉头<span class="heti-hang">，</span><br>却上心头<span class="heti-hang">。</span></p>
+            <hr>
+            <h2>赠汪伦<span class="heti-meta heti-small whitespace-nowrap">[唐]<abbr title="号青莲居士">李白</abbr></span></h2>
+            <p class="heti-x-large">李白乘舟将欲行<span class="heti-hang">，</span><br>忽闻岸上踏歌声<span class="heti-hang">。</span><br>桃花潭水深千尺<span class="heti-hang">，</span><br>不及汪伦送我情<span class="heti-hang">。</span></p>
+          </article>
+          <details class="mt-8 border-t border-[var(--rule)] pt-4 text-xs">
+            <summary class="cursor-pointer font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]">查看 HTML 代码</summary>
+            <pre class="mt-3 overflow-x-auto rounded-md bg-[var(--code-bg)] p-4 font-mono text-[var(--code-ink)]"><code>&lt;article class="heti heti-poetry"&gt;
+  &lt;h2&gt;赠汪伦&lt;span class="heti-meta heti-small"&gt;[唐]李白&lt;/span&gt;&lt;/h2&gt;
+  &lt;p class="heti-x-large"&gt;
+    李白乘舟将欲行&lt;span class="heti-hang"&gt;，&lt;/span&gt;&lt;br&gt;
+    忽闻岸上踏歌声&lt;span class="heti-hang"&gt;。&lt;/span&gt;
   &lt;/p&gt;
-&lt;/div&gt;</code></pre>
-          </li>
-          <li>
-            诗节：在古文版式<code>&lt;div class=&quot;heti heti-ancient&quot;&gt;</code>中，为诗句添加名为<code>heti-verse</code>的class可以将其居中显示：
-            <pre><code>&lt;div class=&quot;heti heti-ancient&quot;&gt;
-  &lt;h2&gt;一剪梅&middot;红藕香残玉簟秋&lt;span class=&quot;heti-meta heti-small&quot;&gt;[宋]&lt;abbr title=&quot;号易安居士&quot;&gt;李清照&lt;/abbr&gt;&lt;/span&gt;&lt;/h2&gt;
-  &lt;p class=&quot;heti-verse heti-x-large&quot;&gt;
-    红藕香残玉簟秋。轻解罗裳，独上兰舟&lt;span class=&quot;heti-hang&quot;&gt;。&lt;/span&gt;&lt;br&gt;
-    云中谁寄锦书来，雁字回时，月满西楼&lt;span class=&quot;heti-hang&quot;&gt;。&lt;/span&gt;&lt;br&gt;
-    花自飘零水自流。一种相思，两处闲愁&lt;span class=&quot;heti-hang&quot;&gt;。&lt;/span&gt;&lt;br&gt;
-    此情无计可消除，才下眉头，却上心头&lt;span class=&quot;heti-hang&quot;&gt;。&lt;/span&gt;
-  &lt;/p&gt;
-&lt;/div&gt;</code></pre>
-          </li>
-          <li>搭配使用标点悬挂<code>&lt;span class=&quot;heti-hang&quot;&gt;</code>、元信息<code>&lt;span class=&quot;heti-meta heti-small&quot;&gt;</code>来丰富展示效果。</li>
-        </ul>
-      </details>
-      <details open>
-        <summary>示例</summary>
-        <section class="demo">
-          <div class="heti heti-ancient">
-            <h2>一剪梅·红藕香残玉簟秋<span class="heti-meta heti-small">[宋]<abbr title="号易安居士">李清照</abbr></span></h2>
-            <p class="heti-verse heti-x-large">
-              红藕香残玉簟秋。轻解罗裳，独上兰舟<span class="heti-hang">。</span><br>
-              云中谁寄锦书来，雁字回时，月满西楼<span class="heti-hang">。</span><br>
-              花自飘零水自流。一种相思，两处闲愁<span class="heti-hang">。</span><br>
-              此情无计可消除，才下眉头，却上心头<span class="heti-hang">。</span>
-            </p>
+&lt;/article&gt;</code></pre>
+          </details>
+        </div>
+
+        <!-- 标本面板 3: 行间注 -->
+        <div data-panel="annotation" class="specimen-panel hidden py-4 sm:py-6">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3 text-xs">
+            <span class="font-mono text-[var(--ink-muted)]">class="heti heti-ancient heti-annotation"</span>
+            <span class="text-[var(--ink-faint)]">宽行距 · 拼音注音、专名号与着重号</span>
           </div>
-          <hr>
-          <div class="heti heti-poetry">
-            <h2>赠汪伦<span class="heti-meta heti-small">[唐]<abbr title="号青莲居士">李白</abbr></span></h2>
-            <p class="heti-x-large">
-              李白乘舟将欲行<span class="heti-hang">，</span><br>
-              忽闻岸上踏歌声<span class="heti-hang">。</span><br>
-              桃花潭水深千尺<span class="heti-hang">，</span><br>
-              不及汪伦送我情<span class="heti-hang">。</span>
-            </p>
+          <article class="heti heti-ancient heti-annotation js-heti-auto mx-auto">
+            <h2>出师表（注音节选）</h2>
+            <p class="heti-meta heti-small">作者：<abbr title="字孔明">诸葛亮</abbr></p>
+            <p><ruby>先<rp>(</rp><rt>xiān</rt><rp>)</rp>帝<rp>(</rp><rt>dì</rt><rp>)</rp></ruby>创业未半而中道<ruby>崩<rp>(</rp><rt>bēng</rt><rp>)</rp>殂<rp>(</rp><rt>cú</rt><rp>)</rp></ruby>，今<u>天下</u>三分，<u>益州</u>疲弊，此诚<em>危急存亡之秋</em>也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。</p>
+            <p>宫中府中，俱为一体；<ruby>陟<rp>(</rp><rt>zhì</rt><rp>)</rp>罚<rp>(</rp><rt>fá</rt><rp>)</rp>臧<rp>(</rp><rt>zāng</rt><rp>)</rp>否<rp>(</rp><rt>pǐ</rt><rp>)</rp></ruby>，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下<em>平明之理</em>，不宜偏私，使内外异法也。</p>
+          </article>
+          <details class="mt-8 border-t border-[var(--rule)] pt-4 text-xs">
+            <summary class="cursor-pointer font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]">查看 HTML 代码</summary>
+            <pre class="mt-3 overflow-x-auto rounded-md bg-[var(--code-bg)] p-4 font-mono text-[var(--code-ink)]"><code>&lt;article class="heti heti-ancient heti-annotation"&gt;
+  &lt;p&gt;&lt;ruby&gt;陟&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;zhì&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;罚&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;fá&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;，以昭&lt;em&gt;平明之理&lt;/em&gt;。&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+          </details>
+        </div>
+
+        <!-- 标本面板 4: 多栏 -->
+        <div data-panel="columns" class="specimen-panel hidden py-4 sm:py-6">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule)] pb-3 text-xs">
+            <span id="col-class-label" class="font-mono text-[var(--ink-muted)]">class="heti heti-classic heti-columns-2"</span>
+            <div class="inline-flex rounded-md border border-[var(--rule)] bg-[var(--surface-subtle)] p-0.5" role="group" aria-label="多栏模式">
+              <button type="button" data-col="heti-columns-2" aria-pressed="true" class="col-btn rounded px-2.5 py-1 font-medium transition-colors">两栏 (columns-2)</button>
+              <button type="button" data-col="heti-columns-3" aria-pressed="false" class="col-btn rounded px-2.5 py-1 font-medium transition-colors">三栏 (columns-3)</button>
+              <button type="button" data-col="heti-columns-16em" aria-pressed="false" class="col-btn rounded px-2.5 py-1 font-medium transition-colors">栏宽 16em</button>
+            </div>
           </div>
-        </section>
-      </details>
+          <article id="col-article" class="heti heti-classic heti-columns-2 js-heti-auto">
+            <h2>岳阳楼记</h2>
+            <p class="heti-meta heti-small indent-0!">[宋] 范仲淹</p>
+            <p>庆历四年春，滕子京谪守巴陵郡。越明年，政通人和，百废具兴，乃重修岳阳楼，增其旧制，刻唐贤今人诗赋于其上，属予作文以记之。</p>
+            <p>予观夫巴陵胜状，在洞庭一湖。衔远山，吞长江，浩浩汤汤，横无际涯，朝晖夕阴，气象万千，此则岳阳楼之大观也，前人之述备矣。然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？</p>
+            <p>至若春和景明，波澜不惊，上下天光，一碧万顷，沙鸥翔集，锦鳞游泳，岸芷汀兰，郁郁青青。而或长烟一空，皓月千里，浮光跃金，静影沉璧，渔歌互答，此乐何极！登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。</p>
+            <p>嗟夫！予尝求古仁人之心，或异二者之为，何哉？不以物喜，不以己悲，居庙堂之高则忧其民，处江湖之远则忧其君。是进亦忧，退亦忧。然则何时而乐耶？其必曰「先天下之忧而忧，后天下之乐而乐」乎！</p>
+          </article>
+        </div>
 
-      <h3 id="example-annotation">行间注<a class="anchor" href="#example-annotation">#</a></h3>
-      <details>
-        <summary>如何使用？</summary>
-        <p>为容器元素<code>&lt;div class=&quot;heti&quot;&gt;</code>添加名为<code>heti-annotation</code>的class后，搭配<code>&lt;ruby&gt;</code>元素即可实现整齐的行间注效果：</p>
-        <pre><code>&lt;div class=&quot;heti heti-annotation&quot;&gt;...&lt;/div&gt;</code></pre>
-      </details>
-      <details open>
-        <summary>示例</summary>
-        <section class="demo">
-          <div class="heti heti-ancient heti-annotation">
-            <h2>庖丁解牛</h2>
-            <p class="heti-meta heti-small">作者：<abbr title="庄子">庄周</abbr>（公元前369～公元前286年）</p>
-            <p>吾生也有涯，而知也无涯。以有涯随无涯，殆已！已而为知者，殆而已矣！为善无近名，为恶无近刑。缘督以为经，可以保身，可以全生，可以养亲，可以尽年。</p>
-            <p><u title="名丁的厨工。先秦古书往往以职业放在人名前"><ruby><rb>庖</rb><rp>(</rp><rt lang="zh-Latn">páo</rt><rp>)</rp></ruby>丁</u>为文惠君解牛，手之所触，肩之所倚，足之所履，膝之所<u title="支撑，接触"><ruby><rb>踦</rb><rp>(</rp><rt lang="zh-Latn">yǐ</rt><rp>)</rp></ruby></u>，<u title="砉然：砉，又读xū，象声词。砉然，皮骨相离的声音"><ruby><rb>砉</rb><rp>(</rp><rt lang="zh-Latn">huā</rt><rp>)</rp></ruby>然</u><ruby><rb>向</rb><rp>(</rp><rt lang="zh-Latn">xiǎng</rt><rp>)</rp></ruby>然，奏刀<u title="騞然：象声词，形容比砉然更大的进刀解牛声"><ruby><rb>騞</rb><rp>(</rp><rt lang="zh-Latn">huō</rt><rp>)</rp></ruby>然</u>，莫不中音。合于《桑林》之舞，乃中《经首》之会。</p>
-            <p>文惠君曰：「嘻，善哉！技<u title="通「盍」，何，怎样"><ruby><rb>盖</rb><rp>(</rp><rt lang="zh-Latn">hé</rt><rp>)</rp></ruby></u>至此乎？」</p>
-            <p>庖丁释刀对曰：「臣之所好者，道也，进乎技矣。始臣之解牛之时，所见无非牛者。三年之后，未尝见全牛也。方今之时，臣以神遇而不以目视，官知止而<u title="指精神活动">神欲</u>行。依乎<u title="指牛的生理上的天然结构">天理</u>，<u title="击入大的缝隙">批大<ruby><rb>郤</rb><rp>(</rp><rt lang="zh-Latn">xì</rt><rp>)</rp></ruby></u>，<u title="顺着（骨节间的）空处进刀">导大<ruby><rb>窾</rb><rp>(</rp><rt lang="zh-Latn">kuǎn</rt><rp>)</rp></ruby></u>，<u title="依">因</u>其<u title="指牛体本来的结构">固然</u>，技经肯<ruby><rb>綮</rb><rp>(</rp><rt lang="zh-Latn">qìng</rt><rp>)</rp></ruby>之未尝，而况大<ruby><rb>軱</rb><rp>(</rp><rt lang="zh-Latn">gū</rt><rp>)</rp></ruby>乎！良庖岁更刀，割也；族庖月更刀，折也。今臣之刀十九年矣，所解数千牛矣，而刀刃若新发于<ruby><rb>硎</rb><rp>(</rp><rt lang="zh-Latn">xíng</rt><rp>)</rp></ruby>。彼节者有间，而刀刃者无厚；以无厚入有间，恢恢乎其于<em>游刃必有余地</em>矣，是以十九年而刀刃若新发于硎。虽然，每至于族，吾见其难为，<ruby><rb>怵</rb><rp>(</rp><rt lang="zh-Latn">chù</rt><rp>)</rp></ruby>然为戒，视为止，行为迟。动刀甚微，<ruby><rb>謋</rb><rp>(</rp><rt lang="zh-Latn">huò</rt><rp>)</rp></ruby>然已解，如土委地。提刀而立，为之四顾，为之<ruby><rb>踌</rb><rp>(</rp><rt lang="zh-Latn">chóu</rt><rp>)</rp><rb>躇</rb><rp>(</rp><rt lang="zh-Latn">chú</rt><rp>)</rp></ruby>满志，善刀而藏之。」</p>
-            <p>文惠君曰：「善哉！吾闻庖丁之言，得养生焉。」</p>
+        <!-- 标本面板 5: 竖排 -->
+        <div data-panel="vertical" class="specimen-panel hidden py-4 sm:py-6">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3 text-xs">
+            <span class="font-mono text-[var(--ink-muted)]">class="heti heti-vertical heti-ancient"</span>
+            <span class="text-[var(--ink-faint)]">自右向左阅读 · 支持横向滚动</span>
           </div>
-        </section>
-      </details>
-
-      <h3 id="example-columns">多栏排版<a class="anchor" href="#example-columns">#</a></h3>
-      <p>赫蹏预置了多种多栏布局类，可以按栏数或每栏行宽进行设置。</p>
-      <details>
-        <summary>如何使用？</summary>
-        <p>为容器元素<code>&lt;div class=&quot;heti&quot;&gt;</code>添加名为<code>heti-columns-2</code>的class即可实现双栏排版：</p>
-        <pre><code>&lt;div class=&quot;heti heti-columns-2&quot;&gt;...&lt;/div&gt;</code></pre>
-        <table>
-          <thead>
-          <tr>
-            <th style="width: 80px;">方式</th>
-            <th style="width: 160px;">对应类名</th>
-            <th style="width: 300px;">可选数值</th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr>
-            <td>按栏目数量</td>
-            <td><code>heti-columns-3</code></td>
-            <td>2, 3, 4</td>
-          </tr>
-          <tr>
-            <td>按每栏行宽</td>
-            <td><code>heti-columns-16em</code></td>
-            <td>16em, 20em, 24em, … +4em,  … , 48em</td>
-          </tr>
-          </tbody>
-        </table>
-      </details>
-      <details open>
-        <summary>示例</summary>
-        <figure class="card card--multi-column">
-          <section class="heti-columns-2">
-            <p>先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。</p>
-            <p>宫中府中，俱为一体；陟罚臧否，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下平明之理；不宜偏私，使内外异法也。</p>
-            <p>侍中、侍郎郭攸之、费祎、董允等，此皆良实，志虑忠纯，是以先帝简拔以遗陛下：愚以为宫中之事，事无大小，悉以咨之，然后施行，必能裨补阙漏，有所广益。</p>
-            <p>将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰能，是以众议举宠为督。愚以为营中之事，悉以咨之，必能使行阵和睦，优劣得所。</p>
-            <p>亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。先帝在时，每与臣论此事，未尝不叹息痛恨于桓、灵也。侍中、尚书、长史、参军，此悉贞良死节之臣，愿陛下亲之信之，则汉室之隆，可计日而待也。</p>
-            <p>臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中，咨臣以当世之事，由是感激，遂许先帝以驱驰。后值倾覆，受任于败军之际，奉命于危难之间，尔来二十有一年矣。</p>
-            <p>先帝知臣谨慎，故临崩寄臣以大事也。受命以来，夙夜忧叹，恐托付不效，以伤先帝之明；故五月渡泸，深入不毛。今南方已定，兵甲已足，当奖率三军，北定中原，庶竭驽钝，攘除奸凶，兴复汉室，还于旧都。此臣所以报先帝而忠陛下之职分也。至于斟酌损益，进尽忠言，则攸之、祎、允之任也。</p>
-            <p>愿陛下托臣以讨贼兴复之效，不效，则治臣之罪，以告先帝之灵。若无兴德之言，则责攸之、祎、允等之慢，以彰其咎；陛下亦宜自谋，以咨诹善道，察纳雅言，深追先帝遗诏。臣不胜受恩感激。</p>
-            <p>今当远离，临表涕零，不知所言。</p>
-          </section>
-          <figcaption>多栏排版演示</figcaption>
-        </figure>
-      </details>
-
-      <h3 id="example-vertical">竖排排版<a class="anchor" href="#example-vertical">#</a></h3>
-      <p>赫蹏预置了传统的竖排（直排）方向排版，同样贴合栅格。</p>
-      <details>
-        <summary>如何使用？</summary>
-        <p>为容器元素<code>&lt;div class=&quot;heti&quot;&gt;</code>添加名为<code>heti-vertical</code>的class即可实现竖排布局：</p>
-        <pre><code>&lt;div class=&quot;heti heti-vertical&quot;&gt;...&lt;/div&gt;</code></pre>
-      </details>
-      <details open>
-        <summary>示例</summary>
-        <figure class="card card--vertical">
-          <div class="card__vertical-container">
-            <section class="heti-vertical heti-ancient">
-              <h1>出師表</h1>
-              <p class="heti-small">作者：<abbr title="字孔明">諸葛亮</abbr>（181年－234年10月8日）</p>
-              <p>先帝創業未半，而中道崩殂；今天下三分，益州疲弊，此誠危急存亡之秋也﹗然侍衞之臣，不懈於內；忠志之士，忘身於外者，蓋追先帝之殊遇，欲報之於陛下也。</p>
-              <p>誠宜開張聖聽，以光先帝遺德，恢弘志士之氣﹔不宜妄自菲薄，引喻失義，以塞忠諫之路也。</p>
-              <p>宮中、府中，俱為一體；陟罰臧否，不宜異同。若有作姦、犯科，及為忠善者，宜付有司，論其刑賞，以昭陛下平明之治；不宜偏私，使內外異法也。</p>
-              <p>侍中、侍郎郭攸之、費禕、董允等，此皆良實，志慮忠純，是以先帝簡拔以遺陛下。愚以為宮中之事，事無大小，悉以咨之，然後施行，必能裨補闕漏，有所廣益。將軍向寵，性行淑均，曉暢軍事，試用於昔日，先帝稱之曰「能」，是以眾議舉寵為督。愚以為營中之事，悉以咨之，必能使行陣和睦，優劣得所。</p>
-              <p>親賢臣，遠小人，此先漢所以興隆也﹔親小人，遠賢臣，此後漢所以傾頹也。先帝在時，每與臣論此事，未嘗不歎息痛恨於桓、靈也！侍中、尚書、長史、參軍，此悉貞良死節之臣，願陛下親之、信之，則漢室之隆，可計日而待也。</p>
-              <p>臣本布衣，躬耕於南陽，苟全性命於亂世，不求聞達於諸侯。先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中，諮臣以當世之事；由是感激，遂許先帝以驅馳。後值傾覆，受任於敗軍之際，奉命於危難之間，爾來二十有一年矣。先帝知臣謹慎，故臨崩寄臣以大事也。受命以來，夙夜憂歎，恐託付不效，以傷先帝之明。故五月渡瀘，深入不毛。今南方已定，兵甲已足，當獎率三軍，北定中原，庶竭駑鈍，攘除姦凶，興復漢室，還於舊都。此臣所以報先帝而忠陛下之職分也。至於斟酌損益，進盡忠言，則攸之、禕、允之任也。</p>
-              <p>願陛下託臣以討賊興復之效；不效，則治臣之罪，以告先帝之靈。若無興德之言，則責攸之、禕、允等之慢，以彰其咎。陛下亦宜自謀，以諮諏善道，察納雅言，深追先帝遺詔。臣不勝受恩感激。今當遠離，臨表涕零，不知所言！</p>
-            </section>
+          <div class="vertical-stage w-full rounded border border-[var(--rule)] bg-[var(--bg)]/50 p-6 sm:p-8">
+            <article class="heti heti-vertical heti-ancient js-heti-auto">
+              <h2>兰亭集序</h2>
+              <p class="heti-meta heti-small">[晋] 王羲之</p>
+              <p>永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。群贤毕至，少长咸集。此地有崇山峻岭，茂林修竹，又有清流激湍，映带左右，引以为流觞曲水，列坐其次。虽无丝竹管弦之盛，一觞一咏，亦足以畅叙幽情。</p>
+              <p>是日也，天朗气清，惠风和畅。仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。</p>
+              <p>夫人之相与，俯仰一世。或取诸怀抱，悟言一室之内；或因寄所托，放浪形骸之外。虽趣舍万殊，静躁不同，当其欣于所遇，暂得于己，快然自足，不知老之将至；及其所之既倦，情随事迁，感慨系之矣。</p>
+              <p>每览昔人兴感之由，若合一契，未尝不临文嗟悼，不能喻之于怀。固知一死生为虚诞，齐彭殇为妄作。后之视今，亦犹今之视昔，悲夫！故列叙时人，录其所述，虽世殊事异，所以兴怀，其致一也。后之览者，亦将有感于斯文。</p>
+            </article>
           </div>
-          <figcaption>竖排排版演示</figcaption>
-        </figure>
-      </details>
+        </div>
 
-      <h3 id="example-latin">英文排版<a class="anchor" href="#example-latin">#</a></h3>
-      <details>
-        <summary>效果演示</summary>
-        <section class="demo">
-          <div lang="en-US">
-            <h1>Lorem Ipsum</h1>
-            <p><q>There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain...</q></p>
-            <p><dfn>Lorem Ipsum</dfn> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like <em>Aldus PageMaker</em> including versions of Lorem Ipsum.</p>
-            <p>The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from <cite>"de Finibus Bonorum et Malorum"</cite> by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.</p>
+        <!-- 标本面板 6: 全标签与辅助类 -->
+        <div data-panel="tags" class="specimen-panel hidden py-4 sm:py-6">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3 text-xs">
+            <span class="font-mono text-[var(--ink-muted)]">全标签 · 表格 · 图注 · 脚注 · 辅助类</span>
+            <span class="text-[var(--ink-faint)]">HTML 语义元素覆盖</span>
           </div>
-        </section>
-      </details>
+          <article class="heti heti-classic js-heti-auto mx-auto">
+            <h3>行内语义与辅助类</h3>
+            <p>支持<strong class="heti-em">着重号</strong>（<code>.heti-em</code>）、<mark>高亮文本</mark>、<del>删除线</del>、<ins>插入文本</ins>、上标<sup><a id="ref-fn1" href="#demo-fn1">[1]</a></sup>与下标 <span class="heti-skip">H<sub>2</sub>O</span>，以及行内 <code>code</code> 片段。</p>
 
-      <hr>
+            <h3>列表辅助类</h3>
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <p class="heti-small text-[var(--ink-faint)]">字母序（.heti-list-latin）</p>
+                <ol class="heti-list-latin">
+                  <li>甲：基本排版网格</li>
+                  <li>乙：全标签样式美化</li>
+                  <li>丙：暗色模式自动适配</li>
+                </ol>
+              </div>
+              <div>
+                <p class="heti-small text-[var(--ink-faint)]">汉字序（.heti-list-han）</p>
+                <ol class="heti-list-han">
+                  <li>修饰器：改变整体风格</li>
+                  <li>辅助类：微调局部元素</li>
+                  <li>元素修饰器：按标签追加工具类</li>
+                </ol>
+              </div>
+            </div>
 
-      <h2 id="guidelines">设计原则<a class="anchor" href="#guidelines">#</a></h2>
-      <p>赫蹏项目的初衷很简单：它不作为一个CSS Reset出现，而是根据通行的中文排版规范，对网页正文区域进行排版样式增强。在部分CSS特性尚未有浏览器支持前，可通过JavaScript实现功能补充。</p>
-      <h3>文字</h3>
-      <p>参考《中文排版需求<sup><a id="ref-02" href="#fn-02">[2]</a></sup>》中描述的常用书籍排版字体，赫蹏提供了黑体、宋体和<u title="以正文宋体、标题楷体构成的搭配">传统</u>三种字体风格，前两者分别对应无衬线、衬线字体族。文字默认采用16px作为标准字号。在标题等文字较大的情况下，会适当地增加字间距以便获得更好地可读性。</p>
-      <details>
-        <summary>查看字体风格详细对照表</summary>
-        <section class="section">
-          <table>
-            <caption>各字体族下不同标签对应的字体</caption>
-            <thead>
-            <tr>
-              <td style="width: 60px;"></td>
-              <th style="width: 60px;">黑体</th>
-              <th style="width: 60px;">宋体</th>
-              <th style="width: 60px;">传统</th>
-              <th style="width: 380px;">备注</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-              <th>标题</th>
-              <td rowspan="7">黑体</td>
-              <td rowspan="7">宋体</td>
-              <td>楷体</td>
-              <td>
-                <section>
-                  <h1>记忆中的站台</h1>
-                </section>
-              </td>
-            </tr>
-            <tr>
-              <th>正文</th>
-              <td>宋体</td>
-              <td>
-                <section>
-                  <p>那是一个风雨交加的夜晚。</p>
-                </section>
-              </td>
-            </tr>
-            <tr>
-              <th>引用</th>
-              <td>楷体</td>
-              <td>
-                <section>
-                  <blockquote>锣鼓喧天，鞭炮齐鸣，红旗招展，人山人海。</blockquote>
-                </section>
-              </td>
-            </tr>
-            <tr>
-              <th>强调</th>
-              <td>宋体</td>
-              <td>
-                <section>
-                  <p>父亲<em>特意</em>嘱咐了我两句。</p>
-                </section>
-              </td>
-            </tr>
-            <tr>
-              <th>对话</th>
-              <td>楷体</td>
-              <td>
-                <section>
-                  <p>他说：<q>我买几个橘子去。你就在此地，不要走动。</q></p>
-                </section>
-              </td>
-            </tr>
-            <tr>
-              <th>图例</th>
-              <td>黑体</td>
-              <td>
-                <section>
-                  <figure>
-                    <img src="./assets/orange.jpg" alt="" style="width: 200px;">
-                    <figcaption>橘子</figcaption>
-                  </figure>
-                </section>
-              </td>
-            </tr>
-            <tr>
-              <th>表头</th>
-              <td>黑体</td>
-              <td>
-                <section>
-                  <table>
-                    <caption>当时的情形</caption>
+            <h3>表格与图注</h3>
+            <div class="overflow-x-auto">
+              <table>
+                <caption>常用字体修饰器对照</caption>
+                <thead>
+                  <tr>
+                    <th>修饰器</th>
+                    <th>正文</th>
+                    <th>标题</th>
+                    <th>适用场景</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>heti-classic</code></td>
+                    <td>宋体</td>
+                    <td>楷体</td>
+                    <td>文学、专栏、长文阅读</td>
+                  </tr>
+                  <tr>
+                    <td><code>heti-sans</code></td>
+                    <td>黑体</td>
+                    <td>黑体</td>
+                    <td>技术文档、说明手册</td>
+                  </tr>
+                  <tr>
+                    <td><code>heti-serif</code></td>
+                    <td>宋体</td>
+                    <td>宋体</td>
+                    <td>书评、出版物样式</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure>
+              <img src="./assets/orange.jpg" alt="柑橘静物摄影示例" loading="lazy" class="rounded">
+              <figcaption>图 1：赫蹏 <code>&lt;figure&gt;</code> 与 <code>&lt;figcaption&gt;</code> 图注样式示例。</figcaption>
+            </figure>
+
+            <footer class="heti-fn">
+              <ol>
+                <li id="demo-fn1"><a href="#ref-fn1" title="返回正文">^</a> 使用 <code>.heti-fn</code> 即可获得标准的脚注分割线与编号缩进。</li>
+              </ol>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 插件用法与 Tailwind CSS v4 特性 -->
+    <section id="usage" class="scroll-mt-16 border-b border-[var(--rule)] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-10">
+          <h2 class="text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">Tailwind CSS v4 特性与用法</h2>
+          <p class="mt-1.5 text-sm text-[var(--ink-muted)]">无运行时样式依赖，完整适配 Tailwind CSS v4 的 <code class="font-mono">@plugin</code>、<code class="font-mono">@apply</code>、<code class="font-mono">@config</code> 与 <code class="font-mono">@variant dark</code>。</p>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-2">
+          <!-- 1. @plugin 与选项 -->
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold text-[var(--ink)]">插件选项与 <code class="font-mono text-sm">@apply</code></h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">可通过 <code class="font-mono text-xs">className</code> 自定义根类名（所有修饰器、元素修饰器与 <code class="font-mono text-xs">not-*</code> 同步变更），或设 <code class="font-mono text-xs">fonts: false</code> 关闭本地 <code class="font-mono text-xs">@font-face</code>。</p>
+            <pre class="overflow-x-auto rounded-lg bg-[var(--code-bg)] p-4 font-mono text-xs leading-6 text-[var(--code-ink)]"><code>@import "tailwindcss";
+@plugin "tailwindcss-heti" {
+  className: article;
+  fonts: false;
+}
+
+.article-copy {
+  @apply article article-classic;
+}</code></pre>
+          </div>
+
+          <!-- 2. 配置与覆盖 -->
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold text-[var(--ink)]">配置覆盖与 <code class="font-mono text-sm">null</code> 禁用选择器</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">通过 <code class="font-mono text-xs">@config</code> 在 <code class="font-mono text-xs">theme.heti</code> 中按选择器深度合并覆盖样式，将某个选择器设为 <code class="font-mono text-xs">null</code> 即可禁用其默认规则。</p>
+            <pre class="overflow-x-auto rounded-lg bg-[var(--code-bg)] p-4 font-mono text-xs leading-6 text-[var(--code-ink)]"><code>// tailwind.config.js
+export default {
+  theme: {
+    extend: {
+      heti: {
+        DEFAULT: {
+          css: {
+            h1: { fontSize: '2.25rem' },
+            pre: null, // 禁用默认 pre 样式
+          },
+        },
+      },
+    },
+  },
+}</code></pre>
+          </div>
+
+          <!-- 3. 暗色模式 -->
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold text-[var(--ink)]">暗色模式（<code class="font-mono text-sm">@variant dark</code>）</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">插件内的暗色规则全部包裹在 <code class="font-mono text-xs">@variant dark</code> 中。默认跟随系统偏好；声明 <code class="font-mono text-xs">@custom-variant dark</code> 后自动切换为你的暗色选择器。</p>
+            <pre class="overflow-x-auto rounded-lg bg-[var(--code-bg)] p-4 font-mono text-xs leading-6 text-[var(--code-ink)]"><code>@import "tailwindcss";
+@plugin "tailwindcss-heti";
+@custom-variant dark (&amp;:where(.dark, .dark *));</code></pre>
+          </div>
+
+          <!-- 4. 增强脚本 -->
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold text-[var(--ink)]">增强脚本（中西文混排与标点挤压）</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">从子路径 <code class="font-mono text-xs">tailwindcss-heti/addon</code> 导入运行时增强脚本，自动注入 <code class="font-mono text-xs">heti-spacing</code> 与 <code class="font-mono text-xs">heti-adjacent</code> 标记，对应样式已内置于插件中。</p>
+            <pre class="overflow-x-auto rounded-lg bg-[var(--code-bg)] p-4 font-mono text-xs leading-6 text-[var(--code-ink)]"><code>import { autoSpacing, Heti } from 'tailwindcss-heti/addon'
+
+autoSpacing() // 默认作用于 .heti
+// 或指定自定义选择器：
+new Heti('.article-copy').autoSpacing()</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 速查表 -->
+    <section id="reference" class="scroll-mt-16 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-10">
+          <h2 class="text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">修饰器与辅助类速查</h2>
+          <p class="mt-1.5 text-sm text-[var(--ink-muted)]">为与 Tailwind 命名习惯保持一致，所有上游双横线（<code class="font-mono">--</code>）均统一为单横线（<code class="font-mono">-</code>）。</p>
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-2">
+          <!-- 修饰器 -->
+          <div>
+            <h3 class="mb-3 text-sm font-semibold text-[var(--ink)]">修饰器（Modifier）</h3>
+            <div class="overflow-x-auto border-y border-[var(--rule)]">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead class="border-b border-[var(--rule)] bg-[var(--surface-subtle)]/70 text-xs text-[var(--ink-faint)]">
+                  <tr>
+                    <th class="px-4 py-2.5 font-medium">类名</th>
+                    <th class="px-4 py-2.5 font-medium">说明</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--rule)] text-[var(--ink-muted)]">
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-sans / heti-hei</td>
+                    <td class="px-4 py-2.5">无衬线字体（黑体）</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-serif / heti-song</td>
+                    <td class="px-4 py-2.5">衬线字体（宋体）</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-kai</td>
+                    <td class="px-4 py-2.5">楷体</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-classic</td>
+                    <td class="px-4 py-2.5">传统字体（正文宋体、标题与引用楷体、表头黑体）</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-vertical</td>
+                    <td class="px-4 py-2.5">竖排排版</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-columns-1 … 4</td>
+                    <td class="px-4 py-2.5">固定栏数分栏</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-columns-16em … 48em</td>
+                    <td class="px-4 py-2.5">指定栏宽分栏（步长 4em）</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono text-xs text-[var(--ink)]">heti-ancient / heti-poetry / heti-annotation</td>
+                    <td class="px-4 py-2.5">古文、诗词、行间注排版</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 辅助类与元素修饰器 -->
+          <div class="space-y-8">
+            <div>
+              <h3 class="mb-3 text-sm font-semibold text-[var(--ink)]">辅助类（Helper）</h3>
+              <div class="overflow-x-auto border-y border-[var(--rule)]">
+                <table class="w-full border-collapse text-left text-sm">
+                  <thead class="border-b border-[var(--rule)] bg-[var(--surface-subtle)]/70 text-xs text-[var(--ink-faint)]">
                     <tr>
-                      <th>角色</th>
-                      <th>物品</th>
+                      <th class="px-4 py-2.5 font-medium">分组</th>
+                      <th class="px-4 py-2.5 font-medium">类名</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--rule)] text-[var(--ink-muted)]">
+                    <tr>
+                      <td class="px-4 py-2.5 whitespace-nowrap">块级</td>
+                      <td class="px-4 py-2.5 font-mono text-xs leading-6 text-[var(--ink)]">heti-meta · heti-verse · heti-large · heti-x-large · heti-small · heti-x-small · heti-list-latin · heti-list-han · heti-fn</td>
                     </tr>
                     <tr>
-                      <td>父亲</td>
-                      <td>橘子</td>
+                      <td class="px-4 py-2.5 whitespace-nowrap">行内</td>
+                      <td class="px-4 py-2.5 font-mono text-xs leading-6 text-[var(--ink)]">heti-hang · heti-em · heti-ruby-inline</td>
                     </tr>
                     <tr>
-                      <td>我</td>
-                      <td>车票</td>
+                      <td class="px-4 py-2.5 whitespace-nowrap">豁免容器</td>
+                      <td class="px-4 py-2.5 font-mono text-xs leading-6 text-[var(--ink)]">not-heti（保护后代不受赫蹏样式影响）</td>
                     </tr>
-                  </table>
-                </section>
-              </td>
-            </tr>
-            <tr>
-              <th>角标</th>
-              <td>黑体</td>
-              <td>黑体</td>
-              <td>黑体</td>
-              <td>鲁迅<sup>[1]</sup>曾经没有说过</td>
-            </tr>
-            </tbody>
-          </table>
-        </section>
-      </details>
-      <h3>标点</h3>
-      <p>参考《中文排版需求》制定符号样式。唯一的差异在于简体中文一律采用直角引号（「」）替代弯引号（“”），这样可以保持字符等宽。</p>
-      <details>
-        <summary>查看如何将引号设置为弯引号（“”）</summary>
-        <p>通过源码引用的方式覆盖`_variables.scss`文件中`$chinese-quote-set`变量的值为`cn`即可将引号设为GB/T 15834-2011的国家标准。</p>
-      </details>
-      <h3>间距</h3>
-      <p>为保持页面元素总是贴合垂直栅格，块级元素（段落、列表、表格等）采用一行行高作为底边距，半行行高作为顶边距。标题根据亲密性原则采用相反的边距设计。</p>
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-      <hr>
-
-      <h2 id="appendix">附录<a class="anchor" href="#appendix">#</a></h2>
-      <h3 id="compatibility">兼容性<a class="anchor" href="#compatibility">#</a></h3>
-      <p>赫蹏在间距、边框、位置属性上采用了Logical properties，在所有现代浏览器上表现良好。</p>
-      <details>
-        <summary>查看兼容性列表</summary>
-        <section class="section">
-          <table>
-            <caption>兼容性列表（未经充分测试）</caption>
-            <tr>
-              <td></td>
-              <th>Chrome</th>
-              <th>Safari</th>
-              <th>Firefox</th>
-              <th>IE</th>
-              <th>Edge</th>
-            </tr>
-            <tr>
-              <th>兼容性</th>
-              <td>69</td>
-              <td>12.1</td>
-              <td>3</td>
-              <td>暂未支持</td>
-              <td>79</td>
-            </tr>
-          </table>
-        </section>
-      </details>
-
-      <h3 id="tags">标签示例表<a class="anchor" href="#tags">#</a></h3>
-      <details open>
-        <summary>查看标签示例表</summary>
-        <section class="section">
-          <table>
-            <caption>常用标签样式示例表</caption>
-            <tr>
-              <th style="width: 72px;">类型</th>
-              <th style="width: 320px;">标签</th>
-              <th style="width: 240px;">效果</th>
-            </tr>
-            <tr>
-              <td>链接</td>
-              <td><code>&lt;a href=&quot;https://github.com/sivan/heti&quot; title=&quot;赫蹏&quot;&gt;heti.css&lt;/a&gt;</code></td>
-              <td><a href="https://github.com/sivan/heti" title="赫蹏">heti.css</a></td>
-            </tr>
-            <tr>
-              <td>缩写</td>
-              <td><code>&lt;abbr title=&quot;Cascading Style Sheets&quot;&gt;CSS&lt;/abbr&gt;</code></td>
-              <td><abbr title="Cascading Style Sheets">CSS</abbr></td>
-            </tr>
-            <tr>
-              <td>代码</td>
-              <td><code>&lt;code&gt;.heti { star: 5; }&lt;/code&gt;</code></td>
-              <td><code>.heti { star: 5; }</code></td>
-            </tr>
-            <tr>
-              <td>专名号</td>
-              <td><code>此时来自&lt;u title=&quot;位于山东省聊城市阳谷县城东&quot;&gt;景阳冈&lt;/u&gt;的&lt;u&gt;武松&lt;/u&gt;大喝一声：&lt;q&gt;纳命来！&lt;/q&gt;</code></td>
-              <td>此时来自<u title="位于山东省聊城市阳谷县城东">景阳冈</u>的<u>武松</u>大喝一声：<q>纳命来！</q></td>
-            </tr>
-            <tr>
-              <td>文本变动</td>
-              <td><code>这次考试，我考了&lt;del datetime=&quot;17:00:00&quot;&gt;58&lt;/del&gt;&lt;ins datetime=&quot;18:15:00&quot;&gt;98&lt;/ins&gt;分呢！</code></td>
-              <td>这次考试，我考了<del datetime="17:00:00">58</del><ins datetime="18:15:00">98</ins>分呢！</td>
-            </tr>
-            <tr>
-              <td>文本更新</td>
-              <td><code>因为谁也不认识，所以最后我们决定念&lt;s&gt;d&iacute;&lt;/s&gt;t&iacute;。</code></td>
-              <td>因为谁也不认识，所以最后我们决定念<s>dí</s>tí。</td>
-            </tr>
-            <tr>
-              <td>引号</td>
-              <td><code>窃&middot;格瓦拉曾经说过：&lt;q&gt;打工是不可能打工的。&lt;/q&gt;</code></td>
-              <td>窃·格瓦拉曾经说过：<q>打工是不可能打工的。</q></td>
-            </tr>
-            <tr>
-              <td>术语</td>
-              <td><code>&lt;dfn&gt;窃&middot;格瓦拉&lt;/dfn&gt;，中国大陆网络红人、罪犯。被奉为百度「戒赌吧」400万会员的「精神领袖」。</code></td>
-              <td><dfn>窃·格瓦拉</dfn>，中国大陆网络红人、罪犯。被奉为百度「戒赌吧」400万会员的「精神领袖」。</td>
-            </tr>
-            <tr>
-              <td>标记</td>
-              <td><code>这道题&lt;mark&gt;必考&lt;/mark&gt;，你们爱记不记。</code></td>
-              <td>这道题<mark>必考</mark>，你们爱记不记。</td>
-            </tr>
-            <tr>
-              <td>强调</td>
-              <td><code>稳住，&lt;em&gt;我们能赢&lt;/em&gt;！</code></td>
-              <td>稳住，<em>我们能赢</em>！</td>
-            </tr>
-            <tr>
-              <td>着重号</td>
-              <td><code>我们&lt;span class=&quot;heti-em&quot;&gt;必将&lt;/span&gt;战胜这场疫情。</code></td>
-              <td>我们<span class="heti-em">必将</span>战胜这场疫情。</td>
-            </tr>
-          </table>
-        </section>
-      </details>
-
-      <h3 id="javascript">增强脚本<sup>beta</sup><a class="anchor" href="#javascript">#</a></h3>
-      <p>由于部分CSS特性尚未有浏览器支持等原因，可选择使用增强脚本进行排版效果优化。在 Tailwind CSS 项目中引入 <code>tailwindcss-heti/addon</code> 后初始化即可：</p>
-      <pre><code>import { autoSpacing } from 'tailwindcss-heti/addon';
-
-autoSpacing(); // 默认处理 .heti 容器</code></pre>
-      <p>目前支持的功能有：</p>
-      <ul>
-        <li>中英文混排优化：无论你的输入习惯是否在中西文之间留有「空格」<sup><a id="ref-03" href="#fn-03">[3]</a></sup>，都会统一成标准间距（¼字宽的空白）；</li>
-        <li>标点挤压：自动对中文标点进行½字宽的挤压（弯引号和间隔符挤压¼字宽）。</li>
-      </ul>
-      <p>效果演示：</p>
-      <table>
-        <caption>增强脚本示例表</caption>
-        <tr>
-          <th colspan="4">中西文混排美化</th>
-        </tr>
-        <tr>
-          <th style="width: 80px;">默认文本</th>
-          <td colspan="3">
-            <div class="heti-skip"><b>Hello, world!</b>是大家第一次学习Programming时最常写的demo，它看似简单，但对有些人来说寥寥数语有时也会产生bug。</div>
-          </td>
-        </tr>
-        <tr>
-          <th>脚本效果</th>
-          <td colspan="3">
-            <div><b>Hello, world!</b>是大家第一次学习Programming时最常写的demo，它看似简单，但对有些人来说寥寥数语有时也会产生bug。</div>
-          </td>
-        </tr>
-        <tr>
-          <th colspan="4">标点挤压</th>
-        </tr>
-        <tr>
-          <th>默认文本</th>
-          <td colspan="3">
-            <blockquote class="heti-skip" style="margin-inline-start: 0; margin-inline-end: 0;">古代称用以书写的小幅绢帛。后亦以借指纸<mark>。《</mark>汉书·外戚传下·孝成赵皇后<mark>》：「</mark>武（籍武 ）发篋中，有裹药二枚，赫蹏书。」<u>颜师古</u>注：「<u>邓展</u>曰：『赫音兄弟鬩墙之鬩。』<u>应劭</u>曰：『赫蹏，薄小纸也。』」<u>宋</u><u>赵彦卫</u>《云麓漫钞》卷七：「《赵后传》所谓『赫蹏』者，注云『薄小纸』，然其寔亦縑帛。」</blockquote>
-          </td>
-        </tr>
-        <tr>
-          <th>脚本效果</th>
-          <td colspan="3">
-            <blockquote style="margin-inline-start: 0; margin-inline-end: 0;">古代称用以书写的小幅绢帛。后亦以借指纸<mark>。《</mark>汉书·外戚传下·孝成赵皇后<mark>》：「</mark>武（籍武 ）发篋中，有裹药二枚，赫蹏书。」<u>颜师古</u>注：「<u>邓展</u>曰：『赫音兄弟鬩墙之鬩。』<u>应劭</u>曰：『赫蹏，薄小纸也。』」<u>宋</u><u>赵彦卫</u>《云麓漫钞》卷七：「《赵后传》所谓『赫蹏』者，注云『薄小纸』，然其寔亦縑帛。」</blockquote>
-          </td>
-        </tr>
-<!--        <tr>-->
-<!--          <th>默认文本（弯引号）</th>-->
-<!--          <td colspan="3">-->
-<!--            <blockquote class="heti-skip" style="margin-inline-start: 0; margin-inline-end: 0;">古代称用以书写的小幅绢帛。后亦以借指纸。《汉书·外戚传下·孝成赵皇后<mark>》：“</mark>武（籍武 ）发篋中，有裹药二枚，赫蹏书。”<u>颜师古</u>注：“<u>邓展</u>曰：‘赫音兄弟鬩墙之鬩。’<u>应劭</u>曰：‘赫蹏，薄小纸也。’”<u>宋</u><u>赵彦卫</u>《云麓漫钞》卷七<mark>：“《</mark>赵后传》所谓‘赫蹏’者，注云‘薄小纸’，然其寔亦縑帛。”</blockquote>-->
-<!--          </td>-->
-<!--        </tr>-->
-<!--        <tr>-->
-<!--          <th>脚本效果（弯引号）</th>-->
-<!--          <td colspan="3">-->
-<!--            <blockquote style="margin-inline-start: 0; margin-inline-end: 0;">古代称用以书写的小幅绢帛。后亦以借指纸。《汉书·外戚传下·孝成赵皇后<mark>》：“</mark>武（籍武 ）发篋中，有裹药二枚，赫蹏书。”<u>颜师古</u>注：“<u>邓展</u>曰：‘赫音兄弟鬩墙之鬩。’<u>应劭</u>曰：‘赫蹏，薄小纸也。’”<u>宋</u><u>赵彦卫</u>《云麓漫钞》卷七<mark>：“《</mark>赵后传》所谓‘赫蹏’者，注云‘薄小纸’，然其寔亦縑帛。”</blockquote>-->
-<!--          </td>-->
-<!--        </tr>-->
-      </table>
-
-      <h3 id="license">开源协议<a class="anchor" href="#tags">#</a></h3>
-      <p>「赫蹏」遵循MIT协议开源。</p>
-
-      <footer class="heti-fn">
-        <ol>
-          <li id="fn-01">
-            <a href="#ref-01" title="移至">^</a>
-            CSS Reset：指代类似Eric Meyer's Reset CSS的样式重置方案
-          </li>
-          <li id="fn-02">
-            <a href="#ref-02" title="移至">^</a>
-            《中文排版需求》：https://www.w3.org/TR/clreq/
-          </li>
-          <li id="fn-03">
-            <a href="#ref-03" title="移至">^</a>
-            在当下前端技术尚不能完美解决中西文混排间距的情况下，常见的输入习惯是手动在中西文间加入空格（https://github.com/vinta/pangu.js）。这样做的弊端一是间距不可控（有时显得过大），二是通过空格符来排版只能算无奈之举。好消息是在最新的macOS、iOS中，使用原生语言开发的文本区域会自动处理中西文混排的间距（无论是否加空格），期待不用手敲空格的日子早日到来。
-          </li>
-        </ol>
-      </footer>
-    </article>
+            <div>
+              <h3 class="mb-3 text-sm font-semibold text-[var(--ink)]">元素修饰器（Element Variant）</h3>
+              <p class="rounded-lg border border-[var(--rule)] bg-[var(--surface)] p-4 font-mono text-xs leading-6 text-[var(--ink-muted)]">
+                heti-headings: · heti-h1: … heti-h6: · heti-p: · heti-a: · heti-blockquote: · heti-code: · heti-pre: · heti-ul: · heti-ol: · heti-li: · heti-table: · heti-th: · heti-td: · heti-figure: · heti-figcaption: · heti-img: · heti-hr: · heti-ruby: · heti-rt: · heti-mark: 等全部 45 个标签修饰器。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <aside class="panel">
-    <ul class="panel-list panel-list--gray">
-      <li><input type="radio" class="J_fontStack" value="heti-classic" name="font" id="font-classic" checked><label for="font-classic">传统</label></li>
-      <li><input type="radio" class="J_fontStack" value="heti-sans" name="font" id="font-sans"><label for="font-sans">黑体</label></li>
-      <li><input type="radio" class="J_fontStack" value="heti-serif" name="font" id="font-serif"><label for="font-serif">宋体</label></li>
-    </ul>
-    <ul class="panel-list panel-list--gray">
-      <li><input type="radio" class="J_radioGrid" value="" name="grid" id="grid-disable" checked><label for="grid-disable">网格：关</label></li>
-      <li><input type="radio" class="J_radioGrid" value="grid-24" name="grid" id="grid-24"><label for="grid-24">大</label></li>
-      <li><input type="radio" class="J_radioGrid" value="grid-12" name="grid" id="grid-12"><label for="grid-12">小</label></li>
-    </ul>
-    <ul class="panel-list panel-list--gray panel-list--icon">
-      <li><input type="radio" class="J_darkMode" value="auto" name="darkmode" id="darkmode-auto" checked><label for="darkmode-auto">🌗</label></li>
-      <li><input type="radio" class="J_darkMode" value="light" name="darkmode" id="darkmode-light"><label for="darkmode-light">🌞</label></li>
-      <li><input type="radio" class="J_darkMode" value="dark" name="darkmode" id="darkmode-dark"><label for="darkmode-dark">🌙</label></li>
-    </ul>
-  </aside>
+  <!-- 页脚 -->
+  <footer class="border-t border-[var(--rule)] bg-[var(--surface)]">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-[var(--ink-faint)] sm:flex-row sm:items-center sm:px-8">
+      <p>
+        MIT License · 赫蹏样式与增强脚本移植自 <a href="https://github.com/sivan/heti" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[var(--ink)]">sivan/heti</a>
+      </p>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/2017fighting/tailwindcss-heti" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">GitHub 仓库</a>
+        <a href="https://github.com/2017fighting/tailwindcss-heti/blob/main/GLOSSARY.md" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">术语表</a>
+        <a href="https://github.com/2017fighting/tailwindcss-heti/tree/main/docs/adr" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)]">设计决策 (ADR)</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="./heti-addon.js"></script>
   <script>
-    const $$root = document.getElementsByTagName('html')[0]
-    const $$main = document.getElementsByTagName('main')[0]
-    const $$article = document.getElementsByTagName('article')[0]
+    (function () {
+      const root = document.documentElement
 
-    function addEventListeners(nodeList, event, fn) {
-      [].forEach.call(nodeList, function(elm) {
-        elm.addEventListener(event, fn, false)
-      }, false)
-    }
+      /* 1. 色彩主题切换 */
+      const themeBtns = document.querySelectorAll('.theme-btn')
+      function applyTheme(mode) {
+        root.setAttribute('data-darkmode', mode)
+        themeBtns.forEach((btn) => {
+          const active = btn.dataset.themeBtn === mode
+          btn.setAttribute('aria-pressed', String(active))
+          btn.classList.toggle('bg-[var(--surface-subtle)]', active)
+          btn.classList.toggle('text-[var(--ink)]', active)
+        })
+      }
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn))
+      })
+      applyTheme('auto')
 
-    addEventListeners(document.getElementsByClassName('J_darkMode'), 'change', function (e) {
-      $$root.setAttribute('data-darkmode', e.target.value)
-    })
+      /* 2. 复制按钮 */
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy
+          const label = btn.querySelector('span')
+          const orig = label.textContent
+          try {
+            await navigator.clipboard.writeText(text)
+            label.textContent = '已复制'
+            setTimeout(() => { label.textContent = orig }, 1600)
+          } catch {
+            label.textContent = '复制失败'
+            setTimeout(() => { label.textContent = orig }, 1600)
+          }
+        })
+      })
 
-    addEventListeners(document.getElementsByClassName('J_radioGrid'), 'change', function (e) {
-      $$main.setAttribute('data-bg-grid', e.target.value)
-    })
+      /* 3. 实时演练场 */
+      const pgArticle = document.getElementById('pg-article')
+      const pgCanvas = document.getElementById('pg-canvas')
+      const pgClassOut = document.getElementById('pg-class-output')
+      const pgCopyClasses = document.getElementById('pg-copy-classes')
+      const pgAddonBtn = document.getElementById('pg-addon-toggle')
+      const pgOriginalHtml = pgArticle.innerHTML
 
-    addEventListeners(document.getElementsByClassName('J_fontStack'), 'change', function (e) {
-      $$article.className = ['article', 'heti', e.target.value].join(' ')
-    })
+      const state = {
+        font: 'heti-classic',
+        grid: '',
+        variants: new Set(),
+        addon: true,
+      }
 
-    const heti = new Heti('.article')
-    heti.autoSpacing()
+      const hetiEngine = new Heti('.js-heti-auto')
+
+      function renderPlayground() {
+        const classes = ['heti', state.font, ...state.variants]
+        pgArticle.className = classes.join(' ') + ' mx-auto max-w-[42em]'
+        pgClassOut.textContent = classes.join(' ')
+
+        pgCanvas.classList.remove('specimen-grid-12', 'specimen-grid-24')
+        if (state.grid) pgCanvas.classList.add(state.grid)
+
+        pgArticle.innerHTML = pgOriginalHtml
+        if (state.addon) {
+          hetiEngine.spacingElement(pgArticle)
+        }
+      }
+
+      function syncSegmented(selector, attr, current) {
+        document.querySelectorAll(selector).forEach((btn) => {
+          const active = btn.dataset[attr] === current
+          btn.setAttribute('aria-pressed', String(active))
+          btn.classList.toggle('bg-[var(--surface-subtle)]', active)
+          btn.classList.toggle('text-[var(--ink)]', active)
+          btn.classList.toggle('text-[var(--ink-muted)]', !active)
+        })
+      }
+
+      document.querySelectorAll('.pg-font-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.font = btn.dataset.font
+          syncSegmented('.pg-font-btn', 'font', state.font)
+          renderPlayground()
+        })
+      })
+
+      document.querySelectorAll('.pg-grid-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.grid = btn.dataset.grid
+          syncSegmented('.pg-grid-btn', 'grid', state.grid)
+          renderPlayground()
+        })
+      })
+
+      document.querySelectorAll('.pg-variant-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.variant
+          if (state.variants.has(v)) {
+            state.variants.delete(v)
+          } else {
+            state.variants.add(v)
+          }
+          const active = state.variants.has(v)
+          btn.setAttribute('aria-pressed', String(active))
+          btn.classList.toggle('border-[var(--accent)]', active)
+          btn.classList.toggle('bg-[var(--accent-soft)]', active)
+          btn.classList.toggle('text-[var(--accent-ink)]', active)
+          btn.classList.toggle('text-[var(--ink-muted)]', !active)
+          renderPlayground()
+        })
+      })
+
+      pgAddonBtn.addEventListener('click', () => {
+        state.addon = !state.addon
+        pgAddonBtn.setAttribute('aria-pressed', String(state.addon))
+        pgAddonBtn.classList.toggle('border-[var(--accent)]', state.addon)
+        pgAddonBtn.classList.toggle('bg-[var(--accent-soft)]', state.addon)
+        pgAddonBtn.classList.toggle('text-[var(--accent-ink)]', state.addon)
+        pgAddonBtn.classList.toggle('border-[var(--rule)]', !state.addon)
+        pgAddonBtn.classList.toggle('bg-[var(--surface)]', !state.addon)
+        pgAddonBtn.classList.toggle('text-[var(--ink-muted)]', !state.addon)
+        pgAddonBtn.querySelector('span:last-child').textContent = state.addon ? 'autoSpacing: 开' : 'autoSpacing: 关'
+        pgAddonBtn.querySelector('span:first-child').classList.toggle('opacity-30', !state.addon)
+        renderPlayground()
+      })
+
+      pgCopyClasses.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pgClassOut.textContent)
+          pgCopyClasses.textContent = '已复制'
+          setTimeout(() => { pgCopyClasses.textContent = '复制类名' }, 1400)
+        } catch {}
+      })
+
+      syncSegmented('.pg-font-btn', 'font', state.font)
+      syncSegmented('.pg-grid-btn', 'grid', state.grid)
+
+      /* 4. 标本 Tab 切换 */
+      const tabs = document.querySelectorAll('.specimen-tab')
+      const panels = document.querySelectorAll('.specimen-panel')
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab
+          tabs.forEach((t) => {
+            const active = t.dataset.tab === target
+            t.setAttribute('aria-selected', String(active))
+            t.classList.toggle('border-[var(--accent)]', active)
+            t.classList.toggle('text-[var(--ink)]', active)
+            t.classList.toggle('border-transparent', !active)
+            t.classList.toggle('text-[var(--ink-muted)]', !active)
+          })
+          panels.forEach((p) => {
+            p.classList.toggle('hidden', p.dataset.panel !== target)
+          })
+        })
+      })
+
+      /* 5. 多栏标本切换 */
+      const colArticle = document.getElementById('col-article')
+      const colLabel = document.getElementById('col-class-label')
+      let currentCol = 'heti-columns-2'
+      document.querySelectorAll('.col-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          colArticle.classList.remove(currentCol)
+          currentCol = btn.dataset.col
+          colArticle.classList.add(currentCol)
+          colLabel.textContent = 'class="heti heti-classic ' + currentCol + '"'
+          syncSegmented('.col-btn', 'col', currentCol)
+        })
+      })
+      syncSegmented('.col-btn', 'col', currentCol)
+
+      /* 6. 初始化增强脚本 */
+      renderPlayground()
+      hetiEngine.autoSpacing()
+    })()
   </script>
 </body>
 </html>

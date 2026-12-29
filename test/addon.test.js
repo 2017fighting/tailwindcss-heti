@@ -16,4 +16,12 @@ test('exports Heti and autoSpacing helper', async () => {
 
   const custom = new Heti('.custom')
   assert.equal(custom.rootSelector, '.custom')
+
+  const makeEl = (tag, classes = []) => ({
+    nodeName: tag.toUpperCase(),
+    classList: { contains: (cls) => classes.includes(cls) },
+  })
+  assert.equal(addon.funcFilterElements(makeEl('div', ['heti-skip'])), false)
+  assert.equal(addon.funcFilterElements(makeEl('div', ['not-heti'])), false)
+  assert.equal(addon.funcFilterElements(makeEl('p')), true)
 })
