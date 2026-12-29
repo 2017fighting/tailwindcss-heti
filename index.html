@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tailwindcss-heti demo</title>
+    <link rel="stylesheet" href="./heti.css" />
+  </head>
+  <body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+    <main class="mx-auto max-w-4xl px-6 py-12">
+      <div class="mb-8 flex items-center justify-between gap-4">
+        <h1 class="text-2xl font-bold">tailwindcss-heti 演示</h1>
+        <button
+          type="button"
+          class="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm dark:border-neutral-700"
+          onclick="document.documentElement.classList.toggle('dark')"
+        >
+          切换暗色
+        </button>
+      </div>
+
+      <article class="demo-article">
+        <h1>赫蹏</h1>
+        <blockquote>
+          古代称用以书写的小幅绢帛。后亦以借指纸。《汉书·外戚传下·孝成赵皇后》：「武发篋中，有裹药二枚，赫蹏书。」
+        </blockquote>
+
+        <p>
+          赫蹏是专为中文内容展示设计的排版样式增强。它可以为网站的读者带来更好的文章阅读体验，例如
+          Tailwind CSS v4 中的 <code>@plugin</code> 与 <code>@apply</code> 用法。
+        </p>
+
+        <h2>元素修饰器</h2>
+        <div class="heti-a:text-red-600 heti-a:font-bold">
+          <p class="heti-verse">
+            元素修饰器让工具类只作用于容器内的指定标签，例如
+            <a href="#">这段文字里的链接</a> 会带上强调样式。
+          </p>
+        </div>
+
+        <h2>列表与表格</h2>
+        <ol class="heti-list-han">
+          <li>贴合网格的排版</li>
+          <li>中西文混排美化</li>
+          <li>全角标点挤压</li>
+        </ol>
+
+        <table>
+          <caption>赫蹏常用修饰器</caption>
+          <thead>
+            <tr>
+              <th>类名</th>
+              <th>效果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>heti-sans</code></td>
+              <td>无衬线字体</td>
+            </tr>
+            <tr>
+              <td><code>heti-classic</code></td>
+              <td>传统排版字体</td>
+            </tr>
+            <tr>
+              <td><code>heti-annotation</code></td>
+              <td>行间注排版</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>行内与注释</h2>
+        <p>
+          支持 <ruby class="heti-ruby-inline">赫<rp>(</rp><rt>hè</rt><rp>)</rp>蹏<rp>(</rp><rt>tí</rt><rp>)</rp></ruby>、<em>着重强调</em>、
+          <mark>高亮标记</mark>等行内样式。
+        </p>
+
+        <div class="not-heti mt-8 rounded-lg bg-neutral-100 p-4 text-neutral-600 dark:bg-neutral-900 dark:text-neutral-300">
+          这里的 <code>not-heti</code> 容器不会套用赫蹏样式。
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

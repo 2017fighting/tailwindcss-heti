@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@plugin "../src/index.js";
+@source "./index.html";
+@custom-variant dark (&:where(.dark, .dark *));
+
+.demo-article {
+  @apply heti heti-classic;
+}

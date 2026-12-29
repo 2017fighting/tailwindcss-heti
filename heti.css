@@ -1,0 +1,1609 @@
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-red-600: oklch(57.7% 0.245 27.325);
+    --color-blue-600: oklch(54.6% 0.245 262.881);
+    --color-neutral-100: oklch(97% 0 none);
+    --color-neutral-300: oklch(87% 0 none);
+    --color-neutral-600: oklch(43.9% 0 none);
+    --color-neutral-700: oklch(37.1% 0 none);
+    --color-neutral-900: oklch(20.5% 0 none);
+    --color-neutral-950: oklch(14.5% 0 none);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-4xl: 56rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --radius-lg: 0.5rem;
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .collapse {
+    visibility: collapse;
+  }
+  .heti {
+    max-width: 42em;
+    font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-size: 16px;
+    font-weight: 400;
+    -webkit-font-smoothing: subpixel-antialiased;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    letter-spacing: 0.02em;
+    &::before, &::after {
+      content: "";
+      display: table;
+    }
+    &::after {
+      clear: both;
+    }
+    & > *:first-child, section > *:first-child, td > *:first-child {
+      margin-block-start: 0 !important;
+    }
+    & > *:last-child, section > *:last-child, td > *:last-child {
+      margin-block-end: 0 !important;
+    }
+    &:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), &:not(:lang(zh)) {
+      letter-spacing: 0;
+    }
+    :where(a, abbr, code, heti-spacing, [lang="en-US"]):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      letter-spacing: normal;
+    }
+    :where(blockquote):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 12px;
+      margin-block-end: 24px;
+      margin-inline-start: 32px;
+      margin-inline-end: 32px;
+      padding-block-start: 12px;
+      padding-block-end: 12px;
+      padding-inline-start: 16px;
+      padding-inline-end: 16px;
+      background-color: hsla(0, 0%, 0%, 0.054);
+      &:where(.dark, .dark *) {
+        background-color: hsla(0, 0%, 100%, 0.054);
+      }
+    }
+    :where(figure):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: block;
+      text-align: center;
+    }
+    :where(figure > img):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: block;
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :where(hr):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      inline-size: 30%;
+      block-size: 1px;
+      margin-block-start: 48px;
+      margin-block-end: 47px;
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+      border: 0;
+      background-color: hsl(0, 0%, 80%);
+      &:where(.dark, .dark *) {
+        background-color: hsl(0, 0%, 25%);
+      }
+    }
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 12px;
+      margin-block-end: 24px;
+      text-align: justify;
+    }
+    :where(p:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), p:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      text-align: start;
+    }
+    :where(pre):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 12px;
+      margin-block-end: 12px;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+      padding-block-start: 12px;
+      padding-block-end: 12px;
+      padding-inline-start: 16px;
+      padding-inline-end: 16px;
+      overflow: auto;
+      font-family: "SFMono-Regular", consolas, "Liberation Mono", menlo, courier, monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      white-space: pre;
+      word-wrap: normal;
+      border-radius: 4px;
+      background-color: hsla(0, 0%, 0%, 0.054);
+      &:where(.dark, .dark *) {
+        background-color: hsla(0, 0%, 100%, 0.054);
+      }
+    }
+    :where(pre code):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+      color: inherit;
+    }
+    :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      position: relative;
+      margin: 0;
+      margin-block-start: 24px;
+      margin-block-end: 12px;
+      font-weight: 600;
+    }
+    :where(h1):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-end: 24px;
+      font-size: 32px;
+      line-height: 48px;
+    }
+    :where(h2):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 24px;
+      line-height: 36px;
+    }
+    :where(h3):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 20px;
+      line-height: 36px;
+    }
+    :where(h4):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    :where(h5):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 16px;
+      line-height: 24px;
+    }
+    :where(h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 14px;
+      line-height: 24px;
+    }
+    :where(h1, h2, h3):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      letter-spacing: 0.05em;
+    }
+    :where(h1:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), h1:not(:lang(zh)), h2:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), h2:not(:lang(zh)), h3:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), h3:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      letter-spacing: 0;
+    }
+    :where(h1 + h2, h2 + h3, h3 + h4, h4 + h5, h5 + h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 12px;
+    }
+    :where(ul, ol, dl):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 12px;
+      margin-block-end: 24px;
+    }
+    :where(ul, ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      padding-inline-start: 32px;
+    }
+    :where(ul ul, ul ol, ol ul, ol ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 0;
+      margin-block-end: 0;
+    }
+    :where(ul):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: disc;
+    }
+    :where(ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: decimal;
+    }
+    :where(ul ul, ol ul):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: circle;
+    }
+    :where(ul ul ul, ul ol ul, ol ul ul, ol ol ul):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: square;
+    }
+    :where(li):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: unset;
+    }
+    :where(table):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      box-sizing: border-box;
+      table-layout: fixed;
+      margin-block-start: 12px;
+      margin-block-end: 24px;
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+      border-collapse: collapse;
+      border-width: 1px;
+      border-style: solid;
+      border-color: hsl(0, 0%, 80%);
+      word-break: break-word;
+      &:where(.dark, .dark *) {
+        border-color: hsl(0, 0%, 25%);
+      }
+    }
+    :where(th, td):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      padding-block-start: 6px;
+      padding-block-end: 6px;
+      padding-inline-start: 8px;
+      padding-inline-end: 8px;
+      border-width: 1px;
+      border-style: solid;
+      border-color: hsl(0, 0%, 80%);
+      &:where(.dark, .dark *) {
+        border-color: hsl(0, 0%, 25%);
+      }
+    }
+    :where(caption):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      caption-side: bottom;
+      margin-block-start: 2px;
+      margin-block-end: -4px;
+      font-size: 14px;
+      line-height: 24px;
+    }
+    :where(a):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      text-decoration: none;
+    }
+    :where(a:hover):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      padding-block-end: 1px;
+      border-block-end: 1px solid currentColor;
+      text-decoration: none;
+    }
+    :where(abbr[title]):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      padding-block-end: 1px;
+      border-block-end: 1px dotted;
+      text-decoration: none;
+      cursor: help;
+    }
+    :where(b, strong):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-weight: 600;
+    }
+    :where(code):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-inline-start: 0.25em;
+      margin-inline-end: 0.25em;
+      font-family: "SFMono-Regular", consolas, "Liberation Mono", menlo, courier, monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-size: 0.875em;
+    }
+    :where(dfn):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-weight: 600;
+    }
+    :where(dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), dfn:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-weight: 400;
+    }
+    :where(em):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-weight: 600;
+    }
+    :where(figcaption):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: inline-block;
+      vertical-align: top;
+      font-size: 14px;
+      text-align: start;
+    }
+    :where(i):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-style: italic;
+    }
+    :where(ins, u):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      padding-block-end: 1px;
+      border-block-end: 1px solid;
+      text-decoration: none;
+    }
+    :where(mark):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      padding-block-start: 2px;
+      padding-block-end: 2px;
+      padding-inline-start: 1px;
+      padding-inline-end: 1px;
+      margin-inline-start: 1px;
+      margin-inline-end: 1px;
+      background-color: hsla(58, 100%, 50%, 0.88);
+      color: inherit;
+      &:where(.dark, .dark *) {
+        background-color: hsla(58, 100%, 15%, 0.88);
+      }
+    }
+    :where(q):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      quotes: "「" "」" "『" "』";
+    }
+    :where(q:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), q:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      quotes: auto;
+    }
+    :where(rt):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 0.875em;
+      font-weight: 400;
+    }
+    :where(small):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 0.875em;
+    }
+    :where(sub, sup):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      position: relative;
+      margin-inline-start: 0.25em;
+      margin-inline-end: 0.25em;
+      font-size: 0.75em;
+      font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-style: normal;
+      line-height: 1;
+      vertical-align: baseline;
+    }
+    :where(sub):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      bottom: -0.25em;
+    }
+    :where(sup):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      top: -0.5em;
+    }
+    :where(sup:target, sup a:target):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      background-color: hsl(210, 100%, 93%);
+      &:where(.dark, .dark *) {
+        background-color: hsl(210, 40%, 38%);
+      }
+    }
+    :where(summary):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      padding-inline-start: 1em;
+      outline: 0;
+      cursor: pointer;
+    }
+    :where(summary):not(:where([class~="not-heti"], [class~="not-heti"] *))::-webkit-details-marker {
+      width: 0.6em;
+      margin-inline-end: 0.4em;
+    }
+    :where(u[title]):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      cursor: help;
+      border-block-end-width: 3px;
+      border-block-end-style: double;
+      border-block-end-color: hsla(0, 0%, 0%, 0.54);
+      &:where(.dark, .dark *) {
+        border-block-end-color: hsla(0, 0%, 100%, 0.54);
+      }
+    }
+    :where(address, cite, dfn, dt, em):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-style: normal;
+    }
+    :where(address:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), address:not(:lang(zh)), cite:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), cite:not(:lang(zh)), dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), dfn:not(:lang(zh)), dt:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), dt:not(:lang(zh)), em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), em:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-style: italic;
+    }
+    :where(abbr[title], del, ins, s, u):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-inline-start: 1px;
+      margin-inline-end: 1px;
+    }
+    :where(.heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: block;
+      text-indent: 0;
+    }
+    :where(.heti-verse):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      text-align: center;
+      text-indent: 0;
+    }
+    :where(.heti-large):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    :where(.heti-x-large):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 20px;
+      line-height: 30px;
+      letter-spacing: 0.05em;
+    }
+    :where(.heti-small):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 14px;
+      line-height: 24px;
+    }
+    :where(.heti-x-small):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-size: 12px;
+      line-height: 18px;
+    }
+    :where(.heti-list-latin):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: upper-latin;
+    }
+    :where(.heti-list-latin ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: lower-roman;
+    }
+    :where(.heti-list-latin ol ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: lower-latin;
+    }
+    :where(.heti-list-han):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: cjk-ideographic;
+    }
+    :where(.heti-list-han ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: decimal;
+    }
+    :where(.heti-list-han ol ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      list-style-type: decimal-leading-zero;
+    }
+    :where(.heti-fn):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 59px;
+      border-block-start: 1px solid;
+      border-block-start-color: hsl(0, 0%, 80%);
+      font-size: 14px;
+      font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      line-height: 24px;
+      &:where(.dark, .dark *) {
+        border-block-start-color: hsl(0, 0%, 25%);
+      }
+    }
+    :where(.heti-fn ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 12px;
+      margin-block-end: 0;
+    }
+    :where(.heti-fn li:target):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      background-color: hsl(210, 100%, 93%);
+      &:where(.dark, .dark *) {
+        background-color: hsl(210, 40%, 38%);
+      }
+    }
+    :where(.heti-hang):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      position: absolute;
+      line-height: inherit;
+      text-indent: 0;
+    }
+    :where(.heti-em):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      -webkit-text-emphasis: filled circle;
+      -webkit-text-emphasis-position: under;
+      text-emphasis: filled circle;
+      text-emphasis-position: under right;
+    }
+    :where(.heti-em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), .heti-em:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      -webkit-text-emphasis: none;
+      text-emphasis: none;
+    }
+    :where(.heti-ruby-inline):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: inline-flex;
+      flex-direction: column-reverse;
+      height: 1.5em;
+      vertical-align: top;
+    }
+    :where(.heti-ruby-inline rt):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: inline;
+      margin-bottom: -0.25em;
+      line-height: 1;
+      text-align: center;
+    }
+    :where(heti-spacing):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: inline;
+    }
+    :where(heti-spacing + sup, heti-spacing + sub):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-inline-start: 0;
+    }
+    :where(.heti-spacing-start):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-inline-end: 0.25em;
+    }
+    :where(.heti-spacing-end):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-inline-start: 0.25em;
+    }
+    :where(heti-adjacent):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      display: inline;
+      text-spacing-trim: space-all;
+      unicode-bidi: isolate;
+    }
+    :where(.heti-adjacent-half):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-inline-end: -0.5em;
+    }
+    :where(.heti-adjacent-quarter):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-inline-end: -0.25em;
+    }
+  }
+  .heti-poetry {
+    font-family: "Times New Roman", times, "Heti Song", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-family: "Times New Roman", times, "Heti Kai Black", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-weight: 800;
+      text-align: center;
+    }
+    :where(h1 .heti-meta, h2 .heti-meta, h3 .heti-meta, h4 .heti-meta, h5 .heti-meta, h6 .heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-weight: 400;
+    }
+    @media screen and (min-width: 640px) {
+      :where(h1 .heti-meta, h2 .heti-meta, h3 .heti-meta, h4 .heti-meta, h5 .heti-meta, h6 .heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+        position: absolute;
+        line-height: inherit;
+        text-indent: 0;
+        display: inline;
+        margin-block-start: 4px;
+        margin-inline-start: 8px;
+      }
+    }
+    :where(.heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      line-height: 24px;
+      text-align: center;
+      text-indent: 0;
+    }
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      text-align: center;
+      text-indent: 0;
+    }
+  }
+  .heti-ancient {
+    font-family: "Times New Roman", times, "Heti Song", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-family: "Times New Roman", times, "Heti Kai Black", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-weight: 800;
+      text-align: center;
+    }
+    :where(h1 .heti-meta, h2 .heti-meta, h3 .heti-meta, h4 .heti-meta, h5 .heti-meta, h6 .heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-weight: 400;
+    }
+    @media screen and (min-width: 640px) {
+      :where(h1 .heti-meta, h2 .heti-meta, h3 .heti-meta, h4 .heti-meta, h5 .heti-meta, h6 .heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+        position: absolute;
+        line-height: inherit;
+        text-indent: 0;
+        display: inline;
+        margin-block-start: 4px;
+        margin-inline-start: 8px;
+      }
+    }
+    :where(.heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      line-height: 24px;
+      text-align: center;
+      text-indent: 0;
+    }
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      text-indent: 2em;
+    }
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .isolate {
+    isolation: isolate;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .heti-columns-1 {
+    max-width: none;
+    column-gap: 2em;
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 6px;
+      margin-block-end: 12px;
+      text-indent: 2em;
+    }
+    column-count: 1;
+  }
+  .heti-columns-2 {
+    max-width: none;
+    column-gap: 2em;
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 6px;
+      margin-block-end: 12px;
+      text-indent: 2em;
+    }
+    column-count: 2;
+  }
+  .heti-columns-3 {
+    max-width: none;
+    column-gap: 2em;
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 6px;
+      margin-block-end: 12px;
+      text-indent: 2em;
+    }
+    column-count: 3;
+  }
+  .heti-columns-4 {
+    max-width: none;
+    column-gap: 2em;
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 6px;
+      margin-block-end: 12px;
+      text-indent: 2em;
+    }
+    column-count: 4;
+  }
+  .heti-columns-16em {
+    max-width: none;
+    column-gap: 2em;
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 6px;
+      margin-block-end: 12px;
+      text-indent: 2em;
+    }
+    column-width: 16em;
+  }
+  .heti-columns-48em {
+    max-width: none;
+    column-gap: 2em;
+    :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      margin-block-start: 6px;
+      margin-block-end: 12px;
+      text-indent: 2em;
+    }
+    column-width: 48em;
+  }
+  .heti-annotation :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 0;
+    margin-block-end: 0;
+    line-height: 2.25;
+    text-indent: 2em;
+  }
+  .heti-annotation :where(em):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    -webkit-text-emphasis: filled circle;
+    -webkit-text-emphasis-position: under;
+    text-emphasis: filled circle;
+    text-emphasis-position: under right;
+    font-weight: 400;
+  }
+  .heti-annotation :where(em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), em:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    -webkit-text-emphasis: none;
+    text-emphasis: none;
+  }
+  .heti-annotation :where(.heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 12px;
+    margin-block-end: 24px;
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-8 {
+    margin-bottom: calc(var(--spacing) * 8);
+  }
+  .block {
+    display: block;
+  }
+  .contents {
+    display: contents;
+  }
+  .flex {
+    display: flex;
+  }
+  .inline {
+    display: inline;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .table {
+    display: table;
+  }
+  .heti-vertical {
+    max-width: none;
+    max-height: 42em;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.125em;
+    :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      text-align: start;
+    }
+    :where(q):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      quotes: "「" "」" "『" "』";
+    }
+  }
+  .max-w-4xl {
+    max-width: var(--container-4xl);
+  }
+  .columns-1 {
+    columns: 1;
+  }
+  .columns-2 {
+    columns: 2;
+  }
+  .columns-3 {
+    columns: 3;
+  }
+  .columns-4 {
+    columns: 4;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-neutral-300 {
+    border-color: var(--color-neutral-300);
+  }
+  .bg-neutral-100 {
+    background-color: var(--color-neutral-100);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-12 {
+    padding-block: calc(var(--spacing) * 12);
+  }
+  .heti-classic {
+    font-family: "Times New Roman", times, "Heti Song", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-family: "Times New Roman", times, "Heti Kai Black", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      font-weight: 800;
+    }
+    :where(blockquote, cite, q):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-family: "Times New Roman", times, "Heti Kai", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    }
+    :where(figcaption, caption, th):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+      font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    }
+  }
+  .heti-hei {
+    font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  .heti-kai {
+    font-family: "Times New Roman", times, "Heti Kai", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  .heti-sans {
+    font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  .heti-serif {
+    font-family: "Times New Roman", times, "Heti Song", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  .heti-song {
+    font-family: "Times New Roman", times, "Heti Song", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .text-neutral-600 {
+    color: var(--color-neutral-600);
+  }
+  .text-neutral-900 {
+    color: var(--color-neutral-900);
+  }
+  .italic {
+    font-style: italic;
+  }
+  .subpixel-antialiased {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .dark\:border-neutral-700:where(.dark, .dark *) {
+    border-color: var(--color-neutral-700);
+  }
+  .dark\:bg-neutral-900:where(.dark, .dark *) {
+    background-color: var(--color-neutral-900);
+  }
+  .dark\:bg-neutral-950:where(.dark, .dark *) {
+    background-color: var(--color-neutral-950);
+  }
+  .dark\:text-neutral-100:where(.dark, .dark *) {
+    color: var(--color-neutral-100);
+  }
+  .dark\:text-neutral-300:where(.dark, .dark *) {
+    color: var(--color-neutral-300);
+  }
+  .heti-headings\:tracking-tight :is(:where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *))) {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .heti-h1\:underline :is(:where(h1):not(:where([class~="not-heti"], [class~="not-heti"] *))) {
+    text-decoration-line: underline;
+  }
+  .heti-a\:font-bold :is(:where(a):not(:where([class~="not-heti"], [class~="not-heti"] *))) {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .heti-a\:text-blue-600 :is(:where(a):not(:where([class~="not-heti"], [class~="not-heti"] *))) {
+    color: var(--color-blue-600);
+  }
+  .heti-a\:text-red-500 :is(:where(a):not(:where([class~="not-heti"], [class~="not-heti"] *))) {
+    color: var(--color-red-500);
+  }
+  .heti-a\:text-red-600 :is(:where(a):not(:where([class~="not-heti"], [class~="not-heti"] *))) {
+    color: var(--color-red-600);
+  }
+  .heti-ruby\:italic :is(:where(ruby):not(:where([class~="not-heti"], [class~="not-heti"] *))) {
+    font-style: italic;
+  }
+}
+.demo-article {
+  max-width: 42em;
+  font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 16px;
+  font-weight: 400;
+  -webkit-font-smoothing: subpixel-antialiased;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  letter-spacing: 0.02em;
+  &::before, &::after {
+    content: "";
+    display: table;
+  }
+  &::after {
+    clear: both;
+  }
+  & > *:first-child, section > *:first-child, td > *:first-child {
+    margin-block-start: 0 !important;
+  }
+  & > *:last-child, section > *:last-child, td > *:last-child {
+    margin-block-end: 0 !important;
+  }
+  &:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), &:not(:lang(zh)) {
+    letter-spacing: 0;
+  }
+  :where(a, abbr, code, heti-spacing, [lang="en-US"]):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    letter-spacing: normal;
+  }
+  :where(blockquote):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 12px;
+    margin-block-end: 24px;
+    margin-inline-start: 32px;
+    margin-inline-end: 32px;
+    padding-block-start: 12px;
+    padding-block-end: 12px;
+    padding-inline-start: 16px;
+    padding-inline-end: 16px;
+    background-color: hsla(0, 0%, 0%, 0.054);
+    &:where(.dark, .dark *) {
+      background-color: hsla(0, 0%, 100%, 0.054);
+    }
+  }
+  :where(figure):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: block;
+    text-align: center;
+  }
+  :where(figure > img):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: block;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+  }
+  :where(hr):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    inline-size: 30%;
+    block-size: 1px;
+    margin-block-start: 48px;
+    margin-block-end: 47px;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    border: 0;
+    background-color: hsl(0, 0%, 80%);
+    &:where(.dark, .dark *) {
+      background-color: hsl(0, 0%, 25%);
+    }
+  }
+  :where(p):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 12px;
+    margin-block-end: 24px;
+    text-align: justify;
+  }
+  :where(p:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), p:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    text-align: start;
+  }
+  :where(pre):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 12px;
+    margin-block-end: 12px;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+    padding-block-start: 12px;
+    padding-block-end: 12px;
+    padding-inline-start: 16px;
+    padding-inline-end: 16px;
+    overflow: auto;
+    font-family: "SFMono-Regular", consolas, "Liberation Mono", menlo, courier, monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    white-space: pre;
+    word-wrap: normal;
+    border-radius: 4px;
+    background-color: hsla(0, 0%, 0%, 0.054);
+    &:where(.dark, .dark *) {
+      background-color: hsla(0, 0%, 100%, 0.054);
+    }
+  }
+  :where(pre code):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+  :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    position: relative;
+    margin: 0;
+    margin-block-start: 24px;
+    margin-block-end: 12px;
+    font-weight: 600;
+  }
+  :where(h1):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-end: 24px;
+    font-size: 32px;
+    line-height: 48px;
+  }
+  :where(h2):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 24px;
+    line-height: 36px;
+  }
+  :where(h3):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 20px;
+    line-height: 36px;
+  }
+  :where(h4):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  :where(h5):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  :where(h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 14px;
+    line-height: 24px;
+  }
+  :where(h1, h2, h3):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    letter-spacing: 0.05em;
+  }
+  :where(h1:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), h1:not(:lang(zh)), h2:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), h2:not(:lang(zh)), h3:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), h3:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    letter-spacing: 0;
+  }
+  :where(h1 + h2, h2 + h3, h3 + h4, h4 + h5, h5 + h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 12px;
+  }
+  :where(ul, ol, dl):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 12px;
+    margin-block-end: 24px;
+  }
+  :where(ul, ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    padding-inline-start: 32px;
+  }
+  :where(ul ul, ul ol, ol ul, ol ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+  :where(ul):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: disc;
+  }
+  :where(ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: decimal;
+  }
+  :where(ul ul, ol ul):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: circle;
+  }
+  :where(ul ul ul, ul ol ul, ol ul ul, ol ol ul):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: square;
+  }
+  :where(li):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: unset;
+  }
+  :where(table):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    box-sizing: border-box;
+    table-layout: fixed;
+    margin-block-start: 12px;
+    margin-block-end: 24px;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    border-collapse: collapse;
+    border-width: 1px;
+    border-style: solid;
+    border-color: hsl(0, 0%, 80%);
+    word-break: break-word;
+    &:where(.dark, .dark *) {
+      border-color: hsl(0, 0%, 25%);
+    }
+  }
+  :where(th, td):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    padding-block-start: 6px;
+    padding-block-end: 6px;
+    padding-inline-start: 8px;
+    padding-inline-end: 8px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: hsl(0, 0%, 80%);
+    &:where(.dark, .dark *) {
+      border-color: hsl(0, 0%, 25%);
+    }
+  }
+  :where(caption):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    caption-side: bottom;
+    margin-block-start: 2px;
+    margin-block-end: -4px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+  :where(a):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    text-decoration: none;
+  }
+  :where(a:hover):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    padding-block-end: 1px;
+    border-block-end: 1px solid currentColor;
+    text-decoration: none;
+  }
+  :where(abbr[title]):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    padding-block-end: 1px;
+    border-block-end: 1px dotted;
+    text-decoration: none;
+    cursor: help;
+  }
+  :where(b, strong):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-weight: 600;
+  }
+  :where(code):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-inline-start: 0.25em;
+    margin-inline-end: 0.25em;
+    font-family: "SFMono-Regular", consolas, "Liberation Mono", menlo, courier, monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-size: 0.875em;
+  }
+  :where(dfn):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-weight: 600;
+  }
+  :where(dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), dfn:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-weight: 400;
+  }
+  :where(em):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-weight: 600;
+  }
+  :where(figcaption):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: inline-block;
+    vertical-align: top;
+    font-size: 14px;
+    text-align: start;
+  }
+  :where(i):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-style: italic;
+  }
+  :where(ins, u):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    padding-block-end: 1px;
+    border-block-end: 1px solid;
+    text-decoration: none;
+  }
+  :where(mark):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    padding-block-start: 2px;
+    padding-block-end: 2px;
+    padding-inline-start: 1px;
+    padding-inline-end: 1px;
+    margin-inline-start: 1px;
+    margin-inline-end: 1px;
+    background-color: hsla(58, 100%, 50%, 0.88);
+    color: inherit;
+    &:where(.dark, .dark *) {
+      background-color: hsla(58, 100%, 15%, 0.88);
+    }
+  }
+  :where(q):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    quotes: "「" "」" "『" "』";
+  }
+  :where(q:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), q:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    quotes: auto;
+  }
+  :where(rt):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+  :where(small):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 0.875em;
+  }
+  :where(sub, sup):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    position: relative;
+    margin-inline-start: 0.25em;
+    margin-inline-end: 0.25em;
+    font-size: 0.75em;
+    font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-style: normal;
+    line-height: 1;
+    vertical-align: baseline;
+  }
+  :where(sub):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    bottom: -0.25em;
+  }
+  :where(sup):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    top: -0.5em;
+  }
+  :where(sup:target, sup a:target):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    background-color: hsl(210, 100%, 93%);
+    &:where(.dark, .dark *) {
+      background-color: hsl(210, 40%, 38%);
+    }
+  }
+  :where(summary):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    padding-inline-start: 1em;
+    outline: 0;
+    cursor: pointer;
+  }
+  :where(summary):not(:where([class~="not-heti"], [class~="not-heti"] *))::-webkit-details-marker {
+    width: 0.6em;
+    margin-inline-end: 0.4em;
+  }
+  :where(u[title]):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    cursor: help;
+    border-block-end-width: 3px;
+    border-block-end-style: double;
+    border-block-end-color: hsla(0, 0%, 0%, 0.54);
+    &:where(.dark, .dark *) {
+      border-block-end-color: hsla(0, 0%, 100%, 0.54);
+    }
+  }
+  :where(address, cite, dfn, dt, em):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-style: normal;
+  }
+  :where(address:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), address:not(:lang(zh)), cite:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), cite:not(:lang(zh)), dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), dfn:not(:lang(zh)), dt:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), dt:not(:lang(zh)), em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), em:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-style: italic;
+  }
+  :where(abbr[title], del, ins, s, u):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-inline-start: 1px;
+    margin-inline-end: 1px;
+  }
+  :where(.heti-meta):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: block;
+    text-indent: 0;
+  }
+  :where(.heti-verse):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    text-align: center;
+    text-indent: 0;
+  }
+  :where(.heti-large):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  :where(.heti-x-large):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.05em;
+  }
+  :where(.heti-small):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 14px;
+    line-height: 24px;
+  }
+  :where(.heti-x-small):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  :where(.heti-list-latin):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: upper-latin;
+  }
+  :where(.heti-list-latin ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: lower-roman;
+  }
+  :where(.heti-list-latin ol ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: lower-latin;
+  }
+  :where(.heti-list-han):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: cjk-ideographic;
+  }
+  :where(.heti-list-han ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: decimal;
+  }
+  :where(.heti-list-han ol ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    list-style-type: decimal-leading-zero;
+  }
+  :where(.heti-fn):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 59px;
+    border-block-start: 1px solid;
+    border-block-start-color: hsl(0, 0%, 80%);
+    font-size: 14px;
+    font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    line-height: 24px;
+    &:where(.dark, .dark *) {
+      border-block-start-color: hsl(0, 0%, 25%);
+    }
+  }
+  :where(.heti-fn ol):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-block-start: 12px;
+    margin-block-end: 0;
+  }
+  :where(.heti-fn li:target):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    background-color: hsl(210, 100%, 93%);
+    &:where(.dark, .dark *) {
+      background-color: hsl(210, 40%, 38%);
+    }
+  }
+  :where(.heti-hang):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    position: absolute;
+    line-height: inherit;
+    text-indent: 0;
+  }
+  :where(.heti-em):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    -webkit-text-emphasis: filled circle;
+    -webkit-text-emphasis-position: under;
+    text-emphasis: filled circle;
+    text-emphasis-position: under right;
+  }
+  :where(.heti-em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)), .heti-em:not(:lang(zh))):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    -webkit-text-emphasis: none;
+    text-emphasis: none;
+  }
+  :where(.heti-ruby-inline):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: inline-flex;
+    flex-direction: column-reverse;
+    height: 1.5em;
+    vertical-align: top;
+  }
+  :where(.heti-ruby-inline rt):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: inline;
+    margin-bottom: -0.25em;
+    line-height: 1;
+    text-align: center;
+  }
+  :where(heti-spacing):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: inline;
+  }
+  :where(heti-spacing + sup, heti-spacing + sub):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-inline-start: 0;
+  }
+  :where(.heti-spacing-start):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-inline-end: 0.25em;
+  }
+  :where(.heti-spacing-end):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-inline-start: 0.25em;
+  }
+  :where(heti-adjacent):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    display: inline;
+    text-spacing-trim: space-all;
+    unicode-bidi: isolate;
+  }
+  :where(.heti-adjacent-half):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-inline-end: -0.5em;
+  }
+  :where(.heti-adjacent-quarter):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    margin-inline-end: -0.25em;
+  }
+  font-family: "Times New Roman", times, "Heti Song", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-family: "Times New Roman", times, "Heti Kai Black", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-weight: 800;
+  }
+  :where(blockquote, cite, q):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-family: "Times New Roman", times, "Heti Kai", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+  :where(figcaption, caption, th):not(:where([class~="not-heti"], [class~="not-heti"] *)) {
+    font-family: "Helvetica Neue", helvetica, arial, "Heti Hei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+}
+@layer base {
+  @font-face {
+    font-family: "Heti Hei";
+    src: "Heti Hei SC", "Heti Hei TC", "Heti Hei JP", "Heti Hei KR";
+  }
+  @font-face {
+    font-family: "Heti Hei SC";
+    src: local("PingFang SC Regular"), local("Heiti SC Regular"), local("Microsoft YaHei"), local("Source Han Sans CN Regular"), local("Noto Sans CJK SC Regular"), local("WenQuanYi Micro Hei"), local("Droid Sans Fallback");
+  }
+  @font-face {
+    font-family: "Heti Hei TC";
+    src: local("PingFang TC Regular"), local("Heiti TC Regular"), local("Microsoft Jhenghei"), local("Source Han Sans HK Regular"), local("Source Han Sans TW Regular"), local("Noto Sans CJK TC Regular"), local("WenQuanYi Micro Hei"), local("Droid Sans Fallback");
+  }
+  @font-face {
+    font-family: "Heti Hei JP";
+    src: local("Hiragino Sans GB W3"), local("Source Han Sans JP Regular"), local("Noto Sans CJK JP Regular"), local("Droid Sans Fallback");
+  }
+  @font-face {
+    font-family: "Heti Hei KR";
+    src: local("Source Han Sans KR Regular"), local("Noto Sans CJK KR Regular"), local("Droid Sans Fallback");
+  }
+  @font-face {
+    font-family: "Heti Hei";
+    font-weight: 200;
+    src: "Heti Hei SC Light", "Heti Hei TC Light", "Heti Hei JP Light", "Heti Hei KR Light";
+  }
+  @font-face {
+    font-family: "Heti Hei SC Light";
+    font-weight: 200;
+    src: local("PingFang SC Light"), local("Heiti SC Light"), "Heti Hei SC Light Fallback", local("Source Han Sans CN Light"), local("Noto Sans CJK SC Light");
+  }
+  @font-face {
+    font-family: "Heti Hei TC Light";
+    font-weight: 200;
+    src: local("PingFang TC Light"), local("Heiti TC Light"), local("Microsoft Jhenghei Light"), local("Source Han Sans HK Light"), local("Source Han Sans TW Light"), local("Noto Sans CJK TC Light");
+  }
+  @font-face {
+    font-family: "Heti Hei JP Light";
+    font-weight: 200;
+    src: local("Source Han Sans JP Light"), local("Noto Sans CJK JP Light");
+  }
+  @font-face {
+    font-family: "Heti Hei KR Light";
+    font-weight: 200;
+    src: local("Source Han Sans KR Light"), local("Noto Sans CJK KR Light");
+  }
+  @font-face {
+    font-family: "Heti Hei SC Light Fallback";
+    font-weight: 200;
+    src: local("Microsoft YaHei"), local("Droid Sans Fallback");
+  }
+  @font-face {
+    font-family: "Heti Hei";
+    font-weight: 600;
+    src: "Heti Hei SC Bold", "Heti Hei TC Bold", "Heti Hei JP Bold", "Heti Hei KR Bold";
+  }
+  @font-face {
+    font-family: "Heti Hei SC Bold";
+    font-weight: 600;
+    src: local("PingFang SC Medium"), local("Heiti SC Medium"), "Heti Hei SC Bold Fallback", local("Source Han Sans CN Bold"), local("Noto Sans CJK SC Bold");
+  }
+  @font-face {
+    font-family: "Heti Hei TC Bold";
+    font-weight: 600;
+    src: local("PingFang TC Medium"), local("Heiti TC Medium"), local("Microsoft Jhenghei Bold"), local("Source Han Sans HK Bold"), local("Source Han Sans TW Bold"), local("Noto Sans CJK TC Bold");
+  }
+  @font-face {
+    font-family: "Heti Hei JP Bold";
+    font-weight: 600;
+    src: local("Hiragino Sans GB W6"), local("Source Han Sans JP Bold"), local("Noto Sans CJK JP Bold");
+  }
+  @font-face {
+    font-family: "Heti Hei KR Bold";
+    font-weight: 600;
+    src: local("Source Han Sans KR Bold"), local("Noto Sans CJK KR Bold");
+  }
+  @font-face {
+    font-family: "Heti Hei SC Bold Fallback";
+    font-weight: 600;
+    src: local("Microsoft YaHei"), local("Droid Sans Fallback");
+  }
+  @font-face {
+    font-family: "Heti Hei Black";
+    font-weight: 800;
+    src: "Heti Hei SC Black", "Heti Hei TC Black", "Heti Hei JP Black", "Heti Hei KR Black";
+  }
+  @font-face {
+    font-family: "Heti Hei SC Black";
+    font-weight: 800;
+    src: local("Lantinghei SC Heavy"), local("PingFang SC Semibold"), local("Heiti SC Medium"), "Heti Hei SC Black Fallback", local("Source Han Sans CN Heavy"), local("Noto Sans CJK SC Heavy");
+  }
+  @font-face {
+    font-family: "Heti Hei TC Black";
+    font-weight: 800;
+    src: local("Lantinghei TC Heavy"), local("PingFang TC Semibold"), local("Heiti TC Medium"), local("Microsoft Jhenghei Bold"), local("Source Han Sans HK Heavy"), local("Source Han Sans TW Heavy"), local("Noto Sans CJK TC Heavy");
+  }
+  @font-face {
+    font-family: "Heti Hei JP Black";
+    font-weight: 800;
+    src: local("Hiragino Sans GB W6"), local("Source Han Sans JP Heavy"), local("Noto Sans CJK JP Heavy");
+  }
+  @font-face {
+    font-family: "Heti Hei KR Black";
+    font-weight: 800;
+    src: local("Source Han Sans KR Heavy"), local("Noto Sans CJK KR Heavy");
+  }
+  @font-face {
+    font-family: "Heti Hei SC Black Fallback";
+    font-weight: 800;
+    src: local("Microsoft YaHei"), local("Droid Sans Fallback");
+  }
+  @font-face {
+    font-family: "Heti Song";
+    src: local("Songti SC Regular"), local("Songti TC Regular"), local("SimSun");
+  }
+  @font-face {
+    font-family: "Heti Song";
+    font-weight: 200;
+    src: local("Songti SC Light"), local("Songti TC Light"), "Heti Song Light Fallback";
+  }
+  @font-face {
+    font-family: "Heti Song Light Fallback";
+    font-weight: 200;
+    src: local("SimSun");
+  }
+  @font-face {
+    font-family: "Heti Song";
+    font-weight: 600;
+    src: local("Songti SC Bold"), local("Songti TC Bold"), "Heti Song Bold Fallback";
+  }
+  @font-face {
+    font-family: "Heti Song Bold Fallback";
+    font-weight: 600;
+    src: local("SimSun");
+  }
+  @font-face {
+    font-family: "Heti Song Black";
+    font-weight: 800;
+    src: local("Songti SC Black"), local("SimSun");
+  }
+  @font-face {
+    font-family: "Heti Kai";
+    src: local("Kaiti SC Regular"), local("Kaiti TC Regular"), local("STKaiti"), local("Kaiti"), local("BiauKai");
+  }
+  @font-face {
+    font-family: "Heti Kai";
+    font-weight: 600;
+    src: local("Kaiti SC Bold"), local("Kaiti TC Bold");
+  }
+  @font-face {
+    font-family: "Heti Kai Bold Fallback";
+    font-weight: 600;
+    src: local("STKaiti"), local("Kaiti") local("BiauKai");
+  }
+  @font-face {
+    font-family: "Heti Kai Black";
+    font-weight: 800;
+    src: local("Kaiti SC Black"), local("Kaiti TC Black"), local("STKaiti"), local("Kaiti");
+  }
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-border-style: solid;
+      --tw-font-weight: initial;
+      --tw-outline-style: solid;
+      --tw-tracking: initial;
+    }
+  }
+}
