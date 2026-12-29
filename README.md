@@ -2,6 +2,8 @@
 
 为 [Tailwind CSS v4](https://tailwindcss.com/) 提供 [赫蹏（Heti）](https://github.com/sivan/heti) 中文排版样式的插件。赫蹏的 SCSS 样式被移植为 JS 样式树，因此可以通过 `@plugin` 一键接入、用 `@apply` 组合，并通过 `theme.heti` 覆盖或禁用任意选择器。
 
+在线演示：[https://2017fighting.github.io/tailwindcss-heti/](https://2017fighting.github.io/tailwindcss-heti/)
+
 ## 特性
 
 - Tailwind CSS v4 原生 `@plugin` 接入，无运行时样式依赖；
