@@ -1,4 +1,5 @@
 node_modules/
 demo/heti.css
+demo/heti-addon.js
 test/.tmp-*
 .DS_Store
